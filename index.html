@@ -311,6 +311,7 @@ html:not(.wired) #pick-schedule:checked~main>section#schedule{display:block!impo
  .planhead h3{margin-right:auto}
  .daywrap{padding:0 10px 10px}.daywrap tr{padding:10px 12px}
  .daywrap td:first-child:before,.daywrap td:nth-child(2):before{content:none}
+ :is(#plan-naver,#plan-meeting) td:before{content:none}
  .daywrap td:last-child{font-size:13px}
  [data-schedule] .subnav{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:4px 12px}
 }
@@ -1424,7 +1425,18 @@ html:not(.wired) #pick-schedule:checked~main>section#schedule{display:block!impo
 </tbody></table>
 <p><a href="#day-2026-12-24-meeting">1주차 미팅 기록</a> · <a href="#day-2026-12-28-minutes">12월 28일 회의록 공유</a> · <a href="#day-2026-12-29-meeting">12월 29일 V20 반영</a></p>
 </article>
-<article id="plan-naver" class="chapter planpart plan-naver" data-start="2026-12-30" data-caption="네이버 연동"><h3>네이버 연동 범위</h3><p>12월 30일에 <a href="#rank-check">PC 검색 순위 측정과 저장</a>을 확인했습니다. <a href="#day-2027-01-05">1월 5일 시연</a>에서 직접 확인한 범위를 설명하고, 15일에는 예약 실행을 점검합니다. <a href="#day-2027-01-18">18일 첫 발행</a>부터 검색어 20개와 분당점 통계로 운영을 검증합니다. 19~21일에 기존 기록과 대조한 뒤 <a href="#day-2027-01-22">22일에 오류를 고치고 월간 보고서를 검증</a>합니다.</p><table class=""><colgroup><col style="width:20%"><col style="width:80%"></colgroup><thead><tr><th scope="col">기능</th><th scope="col">우선 목표</th></tr></thead><tbody><tr><td data-th="기능">블로그 글쓰기</td><td data-th="우선 목표">시험 글의 비공개 발행과 서식 유지 여부를 확인한 뒤 검수한 글의 발행 기록 연결</td></tr><tr><td data-th="기능">검색 순위</td><td data-th="우선 목표">네이버 PC 블로그 탭의 관련도순에서 광고를 포함한 1~10위와 글 주소 자동 확인</td></tr><tr><td data-th="기능">블로그 통계</td><td data-th="우선 목표">분당점 전날 통계를 매일 자동으로 내려받아 갱신</td></tr><tr><td data-th="기능">상위 글 비교</td><td data-th="우선 목표">같은 키워드로 검색한 상위 글 3편의 본문을 이용 가능한 범위에서 받아 초안과 비교</td></tr></tbody></table><p class="note">순위 측정은 우선 PC 화면을 기준으로 시험합니다. 광고를 포함한 열 자리에서 위강 글이 없으면 0, 일부만 수신했거나 순위가 비어 있으면 미측정으로 기록합니다. 통계는 파일을 자동으로 받은 날과 받은 파일을 자동 집계한 날을 구분합니다.</p></article>
+<article id="plan-naver" class="chapter planpart plan-naver" data-start="2026-12-30" data-caption="네이버 연동 검증">
+<h3>네이버 연동 검증 일정</h3>
+<p>12월 30일에 <a href="#rank-check">네이버 PC 블로그 탭에서 순위를 측정하고 저장하는 기능</a>을 확인했습니다.</p>
+<table><colgroup><col style="width:18%"><col style="width:82%"></colgroup>
+<thead><tr><th scope="col">일정</th><th scope="col">운영 검증 계획</th></tr></thead><tbody>
+<tr><td data-th="일정"><a href="#day-2027-01-14">1/14</a></td><td data-th="운영 검증 계획">같은 키워드로 검색한 상위 글 3편에서 공통 질문을 찾고, 초안에 빠진 내용이 있는지 확인한다.</td></tr>
+<tr><td data-th="일정"><a href="#day-2027-01-15">1/15</a></td><td data-th="운영 검증 계획">비공개 시험 글의 PC·모바일 서식을 확인하고, 순위 측정과 통계 수집이 예약대로 실행되는지 점검한다.</td></tr>
+<tr><td data-th="일정"><a href="#day-2027-01-18">1/18</a></td><td data-th="운영 검증 계획">분당점 첫 글의 주소와 발행 시각을 작업표에 기록한다. 검색어 20개의 순위와 분당점 전날 통계를 매일 자동 수집한다.</td></tr>
+<tr><td data-th="일정"><a href="#day-2027-01-19">1/19~21</a></td><td data-th="운영 검증 계획">자동 측정 순위를 같은 시각의 PC 검색 결과와 대조한다. <a href="#day-2027-01-20">통계는 원본 파일과 비교</a>하고 <a href="#day-2027-01-21">누락된 건만 다시 처리</a>한다.</td></tr>
+<tr><td data-th="일정"><a href="#day-2027-01-22">1/22</a></td><td data-th="운영 검증 계획">광고 누락과 글 주소 인식 오류를 수정한다. 자동 생성한 분당점 11월 보고서의 수치를 기존 월간 보고서와 대조한다.</td></tr>
+</tbody></table>
+</article>
 <article id="plan-stats" class="chapter planpart" data-start="2026-12-31" data-caption="통계 수집·분석 테스트">
 <h3>12월 31일 블로그 통계 수집·저장 및 분석 테스트</h3>
 <p><strong>12월 30일 작업 결과</strong>　분당점 엑셀 3종에서 전체 조회수와 게시물별 조회수 합계를 대조했습니다. 차이는 특정 글에 배분하지 않고 별도로 표시했습니다. 노원점의 12월 29일 통계 3종은 자동으로 내려받아 저장했지만, 28일로 바꾸자 다시 로그인이 필요해 수집을 중지했습니다.</p>
@@ -1449,16 +1461,15 @@ html:not(.wired) #pick-schedule:checked~main>section#schedule{display:block!impo
 </tbody></table></article>
 <article id="plan-meeting" class="chapter planpart" data-start="2027-01-05" data-caption="원장님 미팅 시연">
 <h3>1월 5일 원장님 미팅 시연 순서</h3>
-<p>CRM 캡처에서 검색어를 추출해 지점별 작업표에 반영하는 과정을 보여드립니다. 통계는 미리 확보한 분당점 엑셀 3종으로 시연합니다.</p>
-<table><colgroup><col style="width:22%"><col style="width:42%"><col style="width:36%"></colgroup>
-<thead><tr><th scope="col">시연 항목</th><th scope="col">화면에서 할 일</th><th scope="col">확인할 결과</th></tr></thead><tbody>
-<tr><td data-th="시연 항목">1. CRM 검색어 등록</td><td data-th="화면에서 할 일">개인정보를 가린 캡처 한 장을 올린다.</td><td data-th="확인할 결과">새 검색어만 목록에 추가되고 읽기 어려운 글자만 확인 요청이 뜬다.</td></tr>
-<tr><td data-th="시연 항목">2. 검색 순위 확인</td><td data-th="화면에서 할 일">검색어 5~10개의 저장된 PC 블로그 탭 순위를 불러온다.</td><td data-th="확인할 결과">측정 날짜와 광고를 포함한 순위, 위강 글의 주소를 확인한다. 측정 기록이 없으면 미측정으로 표시한다.</td></tr>
-<tr><td data-th="시연 항목">3. 키워드와 예시 제목 선택</td><td data-th="화면에서 할 일">10위 밖이며 PC·모바일 조회수 합계가 500~1,000회인 검색어를 골라 V20의 예시 제목을 선택한다.</td><td data-th="확인할 결과">미측정 검색어는 제외한다. 미리 준비한 제목에는 시연 예시임을 표시한다.</td></tr>
-<tr><td data-th="시연 항목">4. 지점별 배정</td><td data-th="화면에서 할 일">고른 제목을 V20의 14개 지점 작업표에 한꺼번에 배정한다.</td><td data-th="확인할 결과">선택한 지점과 날짜에 제목이 들어가며 기존 배정은 유지된다.</td></tr>
-<tr><td data-th="시연 항목">5. 분당점 엑셀 자동 분석</td><td data-th="화면에서 할 일">조회수·유입분석·조회수 순위 파일을 불러와 날짜별 통계를 확인한다.</td><td data-th="확인할 결과">전체 조회수와 게시물 합계의 차이를 확인한다. 같은 파일을 다시 읽어도 합계가 같다.</td></tr>
+<p><a href="#day-2027-01-05">시연</a>에는 저장된 순위와 미리 내려받은 분당점 엑셀 3종을 사용합니다. <a href="#plan-stats">자동 다운로드는 별도로 검증합니다.</a></p>
+<table><colgroup><col style="width:25%"><col style="width:75%"></colgroup>
+<thead><tr><th scope="col">시연 순서</th><th scope="col">화면에서 보여드릴 내용</th></tr></thead><tbody>
+<tr><td data-th="시연 순서">1. CRM 검색어 등록</td><td data-th="화면에서 보여드릴 내용">개인정보를 가린 캡처 한 장을 올린다. 새 검색어만 등록하고 읽기 어려운 글자는 확인 요청으로 표시한다.</td></tr>
+<tr><td data-th="시연 순서">2. 검색 순위 확인</td><td data-th="화면에서 보여드릴 내용">검색어 5~10개의 측정일과 광고를 포함한 순위, 위강 글 주소를 보여준다. 10위 밖(0)과 미측정을 구분한다.</td></tr>
+<tr><td data-th="시연 순서">3. 예시 제목 선택</td><td data-th="화면에서 보여드릴 내용">위강 글이 10위 밖이고 PC·모바일 조회수 합계가 500~1,000회인 키워드를 고른다. 미측정 검색어는 제외하고 V20에서 ‘시연 예시’로 표시한 제목을 선택한다.</td></tr>
+<tr><td data-th="시연 순서">4. 지점별 배정</td><td data-th="화면에서 보여드릴 내용">선택한 제목을 14개 지점 작업표에 일괄 배정한다. 지정한 날짜에 새 제목이 들어가고 기존 배정은 유지되는지 확인한다.</td></tr>
+<tr><td data-th="시연 순서">5. 분당점 통계 분석</td><td data-th="화면에서 보여드릴 내용">조회수·유입분석·조회수 순위 파일을 불러와 전체 조회수와 게시물별 합계의 차이를 보여준다. 같은 파일을 다시 읽어도 합계가 바뀌지 않는지 확인한다.</td></tr>
 </tbody></table>
-<p class="note">시연 목표입니다. 실제로 작동한 범위와 남은 작업은 미팅 후 기록합니다.</p>
 </article>
 <article id="plan-lessons" class="chapter planpart plan-lessons" data-start="2027-01-11" data-caption="마케팅 강의 적용"><h3>이상한 마케팅 강의 적용 일정</h3><table class=""><colgroup><col style="width:74%"><col style="width:26%"></colgroup><thead><tr><th scope="col">적용 항목</th><th scope="col">일정</th></tr></thead><tbody><tr><td data-th="적용 항목">3Q 분석으로 환자의 질문과 콘텐츠 주제 선정</td><td data-th="일정">1/11</td></tr><tr><td data-th="적용 항목">키워드 선정과 제목 만들기</td><td data-th="일정">1/12</td></tr><tr><td data-th="적용 항목">블로그 글의 구성과 이야기 전개</td><td data-th="일정">1/13</td></tr><tr><td data-th="적용 항목">검색 상위 글 3편 자동 수집·직접 선택, 초안과 비교해 빠진 설명 보완</td><td data-th="일정">1/14</td></tr><tr><td data-th="적용 항목">의료광고 표현 검수와 직원·AI 원고 품질 비교</td><td data-th="일정">1/14~1/15</td></tr><tr><td data-th="적용 항목">목표 키워드와 실제 유입 검색어 비교</td><td data-th="일정">1/22~1/29</td></tr><tr><td data-th="적용 항목">숏츠 구성과 롱폼 장면 재활용</td><td data-th="일정">1/25~2/4</td></tr></tbody></table></article>
 <article id="plan-pilot" class="chapter planpart plan-pilot" data-start="2027-01-18" data-caption="블로그 발행·성과 확인"><h3>블로그는 1월 중순부터 발행</h3><p>1월 18일과 19일에 올린 두 편은 2월 19일까지 30일 성과를 확인할 수 있습니다.</p><table class="obs"><colgroup><col style="width:30%"><col style="width:30%"><col style="width:40%"></colgroup><thead><tr><th scope="col">시범 발행일</th><th scope="col">7일분 성과 확인</th><th scope="col">30일분 성과 확인</th></tr></thead><tbody><tr><td data-th="시범 발행일">1월 18일</td><td data-th="7일분 성과 확인">1월 26일</td><td data-th="30일분 성과 확인">2월 18일</td></tr><tr><td data-th="시범 발행일">1월 19일</td><td data-th="7일분 성과 확인">1월 27일</td><td data-th="30일분 성과 확인">2월 19일</td></tr><tr><td data-th="시범 발행일">1월 21일</td><td data-th="7일분 성과 확인">1월 29일</td><td data-th="30일분 성과 확인">2월 21일 <small>일정 종료 후</small></td></tr></tbody></table><p class="note">발행 다음 날부터 7일 또는 30일이 지난 뒤, 다음 날 통계가 들어오는 일정입니다. 발행일이 바뀌면 엑셀에서 확인일도 바뀝니다.</p></article>
