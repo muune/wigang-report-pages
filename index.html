@@ -104,7 +104,7 @@ html{scroll-behavior:auto}main>section{padding-top:32px;border-bottom:none}
 .subnav a:hover,.footnav a:hover,.top a:hover{text-decoration:underline}
 .subnav a:after{content:" ↓";font-size:12px;color:#57786c}
 .footnav{margin-top:42px;justify-content:space-between;border-top:2px solid var(--forest);padding-top:20px}
-.chapter,.dataset,.addon{scroll-margin-top:76px}
+.chapter,.dataset,.addon,#schedule-details{scroll-margin-top:76px}
 .chapter{padding-top:28px;border-top:1px solid var(--line);margin:36px 0 16px}
 .chapter h3{font-size:23px;margin-bottom:17px}
 .chapter p{font-size:16px;margin:12px 0 18px;line-height:1.84}
@@ -282,7 +282,9 @@ html:not(.wired) #pick-schedule:checked~main>section#schedule{display:block!impo
 .daywrap td:first-child{font-weight:bold;color:var(--tone)}
 .daywrap td:last-child{color:#50665b}
 .planblock .meta{margin-top:8px}
-[data-schedule] .subnav{margin:19px 0 0;padding:12px 0;border-block:1px solid var(--line);gap:10px 28px}
+[data-schedule] .subnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:19px 0 0;padding:10px 0;border-block:1px solid var(--line);gap:2px 16px}
+[data-schedule] .subnav a{display:flex;align-items:baseline;gap:6px;padding:4px 0;word-break:keep-all}
+[data-schedule] .subnav time{flex:none;min-width:44px;color:#526d63;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
 [data-schedule] .subnav+.planpart{border:0;padding-top:0}
 .planpart td:first-child{font-weight:650;color:#144436}
 .planpart p.note{margin:6px 0 12px;font-size:14px}
@@ -310,7 +312,14 @@ html:not(.wired) #pick-schedule:checked~main>section#schedule{display:block!impo
  .daywrap{padding:0 10px 10px}.daywrap tr{padding:10px 12px}
  .daywrap td:first-child:before,.daywrap td:nth-child(2):before{content:none}
  .daywrap td:last-child{font-size:13px}
- [data-schedule] .subnav{gap:5px 16px}
+ [data-schedule] .subnav{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:4px 12px}
+}
+@media screen and (max-width:500px){
+ [data-schedule] .subnav a{display:block;font-size:13px}
+ [data-schedule] .subnav time{display:block;line-height:1.4;font-size:12px}
+}
+@media screen and (max-width:360px){
+ [data-schedule] .subnav a:after{content:none}
 }
 @media print{
  .sheet[data-schedule] h2{font-size:17pt;margin:3pt 0}
@@ -1390,22 +1399,39 @@ html:not(.wired) #pick-schedule:checked~main>section#schedule{display:block!impo
 </div>
 <p class="meta">12월 25일, 1월 1일, 설 연휴인 2월 6~9일과 주말을 제외한 41일 일정입니다. 같은 날에도 작업별로 완료 여부를 구분합니다.</p>
 </div>
-<article id="plan-meeting" class="chapter planpart" data-caption="1월 5일 시연">
-<h3>1월 5일 원장님 미팅 시연 순서</h3>
-<p>CRM 캡처에서 검색어를 추출해 지점별 작업표에 반영하는 과정을 보여드립니다. 통계는 미리 확보한 분당점 엑셀 3종으로 시연합니다.</p>
-<table><colgroup><col style="width:22%"><col style="width:42%"><col style="width:36%"></colgroup>
-<thead><tr><th scope="col">시연 항목</th><th scope="col">화면에서 할 일</th><th scope="col">확인할 결과</th></tr></thead><tbody>
-<tr><td data-th="시연 항목">1. CRM 검색어 등록</td><td data-th="화면에서 할 일">개인정보를 가린 캡처 한 장을 올린다.</td><td data-th="확인할 결과">새 검색어만 목록에 추가되고 읽기 어려운 글자만 확인 요청이 뜬다.</td></tr>
-<tr><td data-th="시연 항목">2. 검색 순위 확인</td><td data-th="화면에서 할 일">검색어 5~10개의 저장된 PC 블로그 탭 순위를 불러온다.</td><td data-th="확인할 결과">측정 날짜와 광고를 포함한 순위, 위강 글의 주소를 확인한다. 측정 기록이 없으면 미측정으로 표시한다.</td></tr>
-<tr><td data-th="시연 항목">3. 키워드와 예시 제목 선택</td><td data-th="화면에서 할 일">10위 밖이며 PC·모바일 조회수 합계가 500~1,000회인 검색어를 골라 V20의 예시 제목을 선택한다.</td><td data-th="확인할 결과">미측정 검색어는 제외한다. 미리 준비한 제목에는 시연 예시임을 표시한다.</td></tr>
-<tr><td data-th="시연 항목">4. 지점별 배정</td><td data-th="화면에서 할 일">고른 제목을 V20의 14개 지점 작업표에 한꺼번에 배정한다.</td><td data-th="확인할 결과">선택한 지점과 날짜에 제목이 들어가며 기존 배정은 유지된다.</td></tr>
-<tr><td data-th="시연 항목">5. 분당점 엑셀 자동 분석</td><td data-th="화면에서 할 일">조회수·유입분석·조회수 순위 파일을 불러와 날짜별 통계를 확인한다.</td><td data-th="확인할 결과">전체 조회수와 게시물 합계의 차이를 확인한다. 같은 파일을 다시 읽어도 합계가 같다.</td></tr>
+<article id="v16-features" class="chapter planpart" data-start="2026-12-21" data-caption="V16 주요 기능">
+<h3>V16 콘텐츠 자동화 시스템 프로토타입</h3>
+<p>12월 21~23일에 제작하고 24일에 시연했습니다. 담당자가 주제를 고른 뒤 원고를 검수하고 발행 후 성과를 확인하는 순서로 화면을 구성했습니다.</p>
+<table><colgroup><col style="width:24%"><col style="width:76%"></colgroup>
+<thead><tr><th scope="col">업무 단계</th><th scope="col">V16에서 확인할 수 있는 기능</th></tr></thead><tbody>
+<tr><td data-th="업무 단계">주제 기획</td><td data-th="주요 기능">계절, 관심 증가, 환자 질문, 검색 순위 변화에 따라 추천 이유를 확인하고 주제를 저장합니다. 검색 순위표에서는 키워드별 순위 이력과 발행 글을 함께 봅니다.</td></tr>
+<tr><td data-th="업무 단계">블로그·숏츠 제작</td><td data-th="주요 기능">추천 주제로 블로그 원고나 숏츠 대본 작성을 시작합니다. 의학 근거, 문체와 구성 사례, 이미지와 제작 가이드를 찾아 참고합니다.</td></tr>
+<tr><td data-th="업무 단계">검수와 일정</td><td data-th="주요 기능">검수함에서 받은 요청과 보낸 요청을 구분합니다. 반려 의견을 반영한 뒤 다시 검수를 요청하고 승인본과 수정본의 차이를 비교합니다. 간트차트에서 제작·검수·발행 일정을 확인합니다.</td></tr>
+<tr><td data-th="업무 단계">성과 분석과 보고</td><td data-th="주요 기능">발행 1일·7일·30일 후 같은 글의 성과를 확인하고, 통계가 없으면 미연결로 표시합니다. 월간 보고서에서는 파일 수집 현황과 성과를 구분하고 중복 업로드를 확인합니다.</td></tr>
+<tr><td data-th="업무 단계">자료 검색</td><td data-th="주요 기능">통합 검색에서 기존 발행 글 409건과 제작 중인 작업, 저장한 원고, 사용이 승인된 지식 자료를 구분해 찾습니다.</td></tr>
 </tbody></table>
-<p class="note">시연 목표입니다. 실제로 작동한 범위와 남은 작업은 미팅 후 기록합니다.</p>
+<p class="note">V16은 화면을 직접 눌러 업무 흐름을 확인하는 시연용 버전입니다. 실제 AI 생성, 환자 데이터 연동, 검색 순위 자동 수집과 발행은 시연 범위에서 제외했습니다.</p>
+<p><a href="#prototype-v16">V16 프로토타입 열기 ↗</a> · <a href="#day-2026-12-23-v16">1주차 제작 일정</a> · <a href="#meeting-dec24">시연 후 추가 요청</a> · <a href="#v20-changes">V20 반영 내용</a></p>
 </article>
-<article id="plan-goals" class="chapter planpart plan-goals" data-caption="최종 결과물"><h3>2월 19일 최종 결과물</h3><table class=""><colgroup><col style="width:23%"><col style="width:77%"></colgroup><thead><tr><th scope="col">구분</th><th scope="col">2월 19일 완료 목표</th></tr></thead><tbody><tr><td data-th="구분">블로그</td><td data-th="2월 19일 완료 목표">AI로 작성하고 검수한 원고 <b>6편</b></td></tr><tr><td data-th="구분">숏츠</td><td data-th="2월 19일 완료 목표">기존 영상 편집, 블로그 원고 활용, 롱폼 재편집으로 <b>각 1편씩 총 3편</b></td></tr><tr><td data-th="구분">롱폼</td><td data-th="2월 19일 완료 목표">음성·이미지·자막을 넣은 <b>3~5분 영상 1편</b></td></tr><tr><td data-th="구분">키워드 관리</td><td data-th="2월 19일 완료 목표">검색 광고 포함 상위 10위 자동 확인, 키워드 선정, 제목 생성과 지점별 일괄 배정</td></tr><tr><td data-th="구분">지점별 업무 관리</td><td data-th="2월 19일 완료 목표">14개 지점에 주 3편씩 총 42편을 배정하는 테스트</td></tr><tr><td data-th="구분">성과 분석</td><td data-th="2월 19일 완료 목표">매일 통계를 갱신하고 콘텐츠별 성과와 작성에 사용한 자료 비교</td></tr><tr><td data-th="구분">프롬프트 관리</td><td data-th="2월 19일 완료 목표">원고별 프롬프트 버전과 수정 이력 확인, 같은 자료로 만든 결과 비교</td></tr><tr><td data-th="구분">실무 테스트</td><td data-th="2월 19일 완료 목표">김현우 대리와 황승빈 PD의 실무 테스트, 직원·AI 원고 품질과 수정 시간 비교</td></tr><tr><td data-th="구분">운영 준비</td><td data-th="2월 19일 완료 목표">시스템 배포와 접근 권한 설정, 실패 작업 재실행, API 사용량·비용 확인과 백업 복구</td></tr></tbody></table><p class="note">공개가 결정된 글과 영상만 발행합니다. 14개 지점은 작업표 배정을 시험하고 실제 발행은 분당점부터 시작합니다.</p></article>
-<article id="plan-pilot" class="chapter planpart plan-pilot" data-caption="발행일과 성과 확인일"><h3>블로그는 1월 중순부터 발행</h3><p>1월 18일과 19일에 올린 두 편은 2월 19일까지 30일 성과를 확인할 수 있습니다.</p><table class="obs"><colgroup><col style="width:30%"><col style="width:30%"><col style="width:40%"></colgroup><thead><tr><th scope="col">시범 발행일</th><th scope="col">7일분 성과 확인</th><th scope="col">30일분 성과 확인</th></tr></thead><tbody><tr><td data-th="시범 발행일">1월 18일</td><td data-th="7일분 성과 확인">1월 26일</td><td data-th="30일분 성과 확인">2월 18일</td></tr><tr><td data-th="시범 발행일">1월 19일</td><td data-th="7일분 성과 확인">1월 27일</td><td data-th="30일분 성과 확인">2월 19일</td></tr><tr><td data-th="시범 발행일">1월 21일</td><td data-th="7일분 성과 확인">1월 29일</td><td data-th="30일분 성과 확인">2월 21일 <small>일정 종료 후</small></td></tr></tbody></table><p class="note">발행 다음 날부터 7일 또는 30일이 지난 뒤, 다음 날 통계가 들어오는 일정입니다. 발행일이 바뀌면 엑셀에서 확인일도 바뀝니다.</p></article>
-<article id="plan-tools" class="chapter planpart plan-tools" data-caption="기술 조사"><h3>기술 선정 과정과 비교 기준</h3>
+<article id="meeting-dec24" class="chapter planpart" data-start="2026-12-24" data-caption="원장님 미팅">
+<h3>12월 24일 시연과 추가 요청</h3>
+<p>원장님께 V16 프로토타입을 시연하고 홈페이지 리뉴얼 기획안을 발표했습니다. 마케팅팀이 실제로 일하는 순서와 시연 화면에서 보완할 내용을 확인했습니다.</p>
+<table><colgroup><col style="width:24%"><col style="width:76%"></colgroup><thead><tr><th scope="col">구분</th><th scope="col">논의한 내용</th></tr></thead><tbody>
+<tr><td data-th="구분">지점 블로그 운영</td><td data-th="논의 내용">검색어와 순위를 확인해 제목을 정하고 지점별로 글을 배정한 뒤, 발행 여부와 통계를 확인해 월간 보고서를 만드는 절차를 들었습니다.</td></tr>
+<tr><td data-th="구분">추가 요청</td><td data-th="논의 내용">지점별 작업표, 블로그 통계와 월간 보고, 진료 중 저장한 사례를 활용한 글쓰기를 구체화했습니다. 상위 노출 글 분석과 강의 내용을 원고에 적용하는 방법도 논의했습니다.</td></tr>
+<tr><td data-th="구분">현장에서 받은 자료</td><td data-th="논의 내용">업무 파악에 필요한 자료를 미팅 중 카카오톡으로 받았습니다.</td></tr>
+<tr><td data-th="구분">후속 확인</td><td data-th="논의 내용">선호·비선호 원고, AI 작성·수정 사례와 3Q 분석 자료를 추가로 받기로 했습니다. 한차트클라우드의 진료 기록 제공 방식도 확인하기로 했습니다.</td></tr>
+</tbody></table>
+<p><a href="#day-2026-12-24-meeting">1주차 미팅 기록</a> · <a href="#day-2026-12-28-minutes">12월 28일 회의록 공유</a> · <a href="#day-2026-12-29-meeting">12월 29일 V20 반영</a></p>
+</article>
+<article id="plan-naver" class="chapter planpart plan-naver" data-start="2026-12-30" data-caption="네이버 연동"><h3>네이버 연동 범위</h3><p>12월 30일에 <a href="#rank-check">PC 검색 순위 측정과 저장</a>을 확인했습니다. <a href="#day-2027-01-05">1월 5일 시연</a>에서 직접 확인한 범위를 설명하고, 15일에는 예약 실행을 점검합니다. <a href="#day-2027-01-18">18일 첫 발행</a>부터 검색어 20개와 분당점 통계로 운영을 검증합니다. 19~21일에 기존 기록과 대조한 뒤 <a href="#day-2027-01-22">22일에 오류를 고치고 월간 보고서를 검증</a>합니다.</p><table class=""><colgroup><col style="width:20%"><col style="width:80%"></colgroup><thead><tr><th scope="col">기능</th><th scope="col">우선 목표</th></tr></thead><tbody><tr><td data-th="기능">블로그 글쓰기</td><td data-th="우선 목표">시험 글의 비공개 발행과 서식 유지 여부를 확인한 뒤 검수한 글의 발행 기록 연결</td></tr><tr><td data-th="기능">검색 순위</td><td data-th="우선 목표">네이버 PC 블로그 탭의 관련도순에서 광고를 포함한 1~10위와 글 주소 자동 확인</td></tr><tr><td data-th="기능">블로그 통계</td><td data-th="우선 목표">분당점 전날 통계를 매일 자동으로 내려받아 갱신</td></tr><tr><td data-th="기능">상위 글 비교</td><td data-th="우선 목표">같은 키워드로 검색한 상위 글 3편의 본문을 이용 가능한 범위에서 받아 초안과 비교</td></tr></tbody></table><p class="note">순위 측정은 우선 PC 화면을 기준으로 시험합니다. 광고를 포함한 열 자리에서 위강 글이 없으면 0, 일부만 수신했거나 순위가 비어 있으면 미측정으로 기록합니다. 통계는 파일을 자동으로 받은 날과 받은 파일을 자동 집계한 날을 구분합니다.</p></article>
+<article id="plan-stats" class="chapter planpart" data-start="2026-12-31" data-caption="통계 수집·분석 테스트">
+<h3>12월 31일 블로그 통계 수집·저장 및 분석 테스트</h3>
+<p><strong>12월 30일 작업 결과</strong>　분당점 엑셀 3종에서 전체 조회수와 게시물별 조회수 합계를 대조했습니다. 차이는 특정 글에 배분하지 않고 별도로 표시했습니다. 노원점의 12월 29일 통계 3종은 자동으로 내려받아 저장했지만, 28일로 바꾸자 다시 로그인이 필요해 수집을 중지했습니다.</p>
+<p><strong>12월 31일 확인 항목</strong>　수집 환경과 권한을 확인한 뒤 날짜를 바꿔도 재로그인 없이 엑셀 3종이 해당 지점과 날짜로 저장되는지 다시 시험합니다. 이미 확보한 분당점·노원점 파일로 조회수, 유입경로, 게시물별 순위를 원본과 대조하고 같은 파일을 다시 읽어도 중복 집계되지 않는지 확인합니다.</p>
+<p><a href="#day-2026-12-31">12월 31일 작업 계획과 완료 기준</a> · <a href="#plan-meeting">1월 5일 시연 순서</a></p>
+</article>
+<article id="plan-tools" class="chapter planpart plan-tools" data-start="2026-12-31" data-caption="기술 조사·선정"><h3>기술 선정 과정과 비교 기준</h3>
 <p><strong>12월 31일</strong>에는 <a href="#day-2026-12-31">블로그 통계 자동 수집·저장 및 엑셀 분석</a>과 <a href="#day-2026-12-31-crm">CRM 이미지 키워드 추출</a>을 개발하고 <a href="#day-2026-12-31-tech">시스템 구성안</a>을 정리합니다. <a href="#day-2027-01-04">1월 4일</a>에 두 기능과 검색 순위를 V20에 연결해 <a href="#plan-meeting">5일 원장님 미팅</a>에서 시연합니다.</p>
 <p><a href="#day-2027-01-05-tools"><strong>1월 5일 미팅 후</strong></a>에는 AI 모델과 영상 제작 도구를 조사해 시험할 후보를 고릅니다. <a href="#day-2027-01-06">6일 원고</a>와 <a href="#day-2027-01-07">7일 20초 영상</a>을 같은 조건에서 제작한 뒤 <a href="#day-2027-01-08">8일</a>에 품질과 수정 시간, 월 운영비를 비교해 사용할 기술을 정합니다.</p>
 <table class=""><colgroup><col style="width:24%"><col style="width:76%"></colgroup><thead><tr><th scope="col">조사 영역</th><th scope="col">비교·테스트 항목</th></tr></thead><tbody>
@@ -1421,39 +1447,22 @@ html:not(.wired) #pick-schedule:checked~main>section#schedule{display:block!impo
 <tr><td data-th="조사 영역">유튜브 연동</td><td data-th="비교·테스트 항목">시험 채널에 비공개로 올리고 영상별 시청 통계를 연결할 수 있는 방법과 필요한 권한</td></tr>
 <tr><td data-th="조사 영역">네이버 연동</td><td data-th="비교·테스트 항목">블로그 글 발행, 광고를 포함한 순위 측정, 통계 수집과 상위 글 분석의 자동화 범위 및 이용 조건</td></tr>
 </tbody></table></article>
-<article id="plan-stats" class="chapter planpart" data-caption="통계 수집·분석 테스트">
-<h3>12월 31일 블로그 통계 수집·저장 및 분석 테스트</h3>
-<p><strong>12월 30일 작업 결과</strong>　분당점 엑셀 3종에서 전체 조회수와 게시물별 조회수 합계를 대조했습니다. 차이는 특정 글에 배분하지 않고 별도로 표시했습니다. 노원점의 12월 29일 통계 3종은 자동으로 내려받아 저장했지만, 28일로 바꾸자 다시 로그인이 필요해 수집을 중지했습니다.</p>
-<p><strong>12월 31일 확인 항목</strong>　수집 환경과 권한을 확인한 뒤 날짜를 바꿔도 재로그인 없이 엑셀 3종이 해당 지점과 날짜로 저장되는지 다시 시험합니다. 이미 확보한 분당점·노원점 파일로 조회수, 유입경로, 게시물별 순위를 원본과 대조하고 같은 파일을 다시 읽어도 중복 집계되지 않는지 확인합니다.</p>
-<p><a href="#day-2026-12-31">12월 31일 작업 계획과 완료 기준</a> · <a href="#plan-meeting">1월 5일 시연 순서</a></p>
-</article>
-<article id="plan-naver" class="chapter planpart plan-naver" data-caption="네이버 연동"><h3>네이버 연동 범위</h3><p>12월 30일에 <a href="#rank-check">PC 검색 순위 측정과 저장</a>을 확인했습니다. <a href="#day-2027-01-05">1월 5일 시연</a>에서 직접 확인한 범위를 설명하고, 15일에는 예약 실행을 점검합니다. <a href="#day-2027-01-18">18일 첫 발행</a>부터 검색어 20개와 분당점 통계로 운영을 검증합니다. 19~21일에 기존 기록과 대조한 뒤 <a href="#day-2027-01-22">22일에 오류를 고치고 월간 보고서를 검증</a>합니다.</p><table class=""><colgroup><col style="width:20%"><col style="width:80%"></colgroup><thead><tr><th scope="col">기능</th><th scope="col">우선 목표</th></tr></thead><tbody><tr><td data-th="기능">블로그 글쓰기</td><td data-th="우선 목표">시험 글의 비공개 발행과 서식 유지 여부를 확인한 뒤 검수한 글의 발행 기록 연결</td></tr><tr><td data-th="기능">검색 순위</td><td data-th="우선 목표">네이버 PC 블로그 탭의 관련도순에서 광고를 포함한 1~10위와 글 주소 자동 확인</td></tr><tr><td data-th="기능">블로그 통계</td><td data-th="우선 목표">분당점 전날 통계를 매일 자동으로 내려받아 갱신</td></tr><tr><td data-th="기능">상위 글 비교</td><td data-th="우선 목표">같은 키워드로 검색한 상위 글 3편의 본문을 이용 가능한 범위에서 받아 초안과 비교</td></tr></tbody></table><p class="note">순위 측정은 우선 PC 화면을 기준으로 시험합니다. 광고를 포함한 열 자리에서 위강 글이 없으면 0, 일부만 수신했거나 순위가 비어 있으면 미측정으로 기록합니다. 통계는 파일을 자동으로 받은 날과 받은 파일을 자동 집계한 날을 구분합니다.</p></article>
-<article id="plan-lessons" class="chapter planpart plan-lessons" data-caption="강의 적용"><h3>이상한 마케팅 강의 적용 일정</h3><table class=""><colgroup><col style="width:74%"><col style="width:26%"></colgroup><thead><tr><th scope="col">적용 항목</th><th scope="col">일정</th></tr></thead><tbody><tr><td data-th="적용 항목">3Q 분석으로 환자의 질문과 콘텐츠 주제 선정</td><td data-th="일정">1/11</td></tr><tr><td data-th="적용 항목">키워드 선정과 제목 만들기</td><td data-th="일정">1/12</td></tr><tr><td data-th="적용 항목">블로그 글의 구성과 이야기 전개</td><td data-th="일정">1/13</td></tr><tr><td data-th="적용 항목">검색 상위 글 3편 자동 수집·직접 선택, 초안과 비교해 빠진 설명 보완</td><td data-th="일정">1/14</td></tr><tr><td data-th="적용 항목">의료광고 표현 검수와 직원·AI 원고 품질 비교</td><td data-th="일정">1/14~1/15</td></tr><tr><td data-th="적용 항목">목표 키워드와 실제 유입 검색어 비교</td><td data-th="일정">1/22~1/29</td></tr><tr><td data-th="적용 항목">숏츠 구성과 롱폼 장면 재활용</td><td data-th="일정">1/25~2/4</td></tr></tbody></table></article>
-<article id="v16-features" class="chapter planpart" data-caption="V16 주요 기능">
-<h3>V16 콘텐츠 자동화 시스템 프로토타입</h3>
-<p>12월 21~23일에 제작하고 24일에 시연했습니다. 담당자가 주제를 고른 뒤 원고를 검수하고 발행 후 성과를 확인하는 순서로 화면을 구성했습니다.</p>
-<table><colgroup><col style="width:24%"><col style="width:76%"></colgroup>
-<thead><tr><th scope="col">업무 단계</th><th scope="col">V16에서 확인할 수 있는 기능</th></tr></thead><tbody>
-<tr><td data-th="업무 단계">주제 기획</td><td data-th="주요 기능">계절, 관심 증가, 환자 질문, 검색 순위 변화에 따라 추천 이유를 확인하고 주제를 저장합니다. 검색 순위표에서는 키워드별 순위 이력과 발행 글을 함께 봅니다.</td></tr>
-<tr><td data-th="업무 단계">블로그·숏츠 제작</td><td data-th="주요 기능">추천 주제로 블로그 원고나 숏츠 대본 작성을 시작합니다. 의학 근거, 문체와 구성 사례, 이미지와 제작 가이드를 찾아 참고합니다.</td></tr>
-<tr><td data-th="업무 단계">검수와 일정</td><td data-th="주요 기능">검수함에서 받은 요청과 보낸 요청을 구분합니다. 반려 의견을 반영한 뒤 다시 검수를 요청하고 승인본과 수정본의 차이를 비교합니다. 간트차트에서 제작·검수·발행 일정을 확인합니다.</td></tr>
-<tr><td data-th="업무 단계">성과 분석과 보고</td><td data-th="주요 기능">발행 1일·7일·30일 후 같은 글의 성과를 확인하고, 통계가 없으면 미연결로 표시합니다. 월간 보고서에서는 파일 수집 현황과 성과를 구분하고 중복 업로드를 확인합니다.</td></tr>
-<tr><td data-th="업무 단계">자료 검색</td><td data-th="주요 기능">통합 검색에서 기존 발행 글 409건과 제작 중인 작업, 저장한 원고, 사용이 승인된 지식 자료를 구분해 찾습니다.</td></tr>
+<article id="plan-meeting" class="chapter planpart" data-start="2027-01-05" data-caption="원장님 미팅 시연">
+<h3>1월 5일 원장님 미팅 시연 순서</h3>
+<p>CRM 캡처에서 검색어를 추출해 지점별 작업표에 반영하는 과정을 보여드립니다. 통계는 미리 확보한 분당점 엑셀 3종으로 시연합니다.</p>
+<table><colgroup><col style="width:22%"><col style="width:42%"><col style="width:36%"></colgroup>
+<thead><tr><th scope="col">시연 항목</th><th scope="col">화면에서 할 일</th><th scope="col">확인할 결과</th></tr></thead><tbody>
+<tr><td data-th="시연 항목">1. CRM 검색어 등록</td><td data-th="화면에서 할 일">개인정보를 가린 캡처 한 장을 올린다.</td><td data-th="확인할 결과">새 검색어만 목록에 추가되고 읽기 어려운 글자만 확인 요청이 뜬다.</td></tr>
+<tr><td data-th="시연 항목">2. 검색 순위 확인</td><td data-th="화면에서 할 일">검색어 5~10개의 저장된 PC 블로그 탭 순위를 불러온다.</td><td data-th="확인할 결과">측정 날짜와 광고를 포함한 순위, 위강 글의 주소를 확인한다. 측정 기록이 없으면 미측정으로 표시한다.</td></tr>
+<tr><td data-th="시연 항목">3. 키워드와 예시 제목 선택</td><td data-th="화면에서 할 일">10위 밖이며 PC·모바일 조회수 합계가 500~1,000회인 검색어를 골라 V20의 예시 제목을 선택한다.</td><td data-th="확인할 결과">미측정 검색어는 제외한다. 미리 준비한 제목에는 시연 예시임을 표시한다.</td></tr>
+<tr><td data-th="시연 항목">4. 지점별 배정</td><td data-th="화면에서 할 일">고른 제목을 V20의 14개 지점 작업표에 한꺼번에 배정한다.</td><td data-th="확인할 결과">선택한 지점과 날짜에 제목이 들어가며 기존 배정은 유지된다.</td></tr>
+<tr><td data-th="시연 항목">5. 분당점 엑셀 자동 분석</td><td data-th="화면에서 할 일">조회수·유입분석·조회수 순위 파일을 불러와 날짜별 통계를 확인한다.</td><td data-th="확인할 결과">전체 조회수와 게시물 합계의 차이를 확인한다. 같은 파일을 다시 읽어도 합계가 같다.</td></tr>
 </tbody></table>
-<p class="note">V16은 화면을 직접 눌러 업무 흐름을 확인하는 시연용 버전입니다. 실제 AI 생성, 환자 데이터 연동, 검색 순위 자동 수집과 발행은 시연 범위에서 제외했습니다.</p>
-<p><a href="#prototype-v16">V16 프로토타입 열기 ↗</a> · <a href="#day-2026-12-23-v16">1주차 제작 일정</a> · <a href="#meeting-dec24">시연 후 추가 요청</a> · <a href="#v20-changes">V20 반영 내용</a></p>
+<p class="note">시연 목표입니다. 실제로 작동한 범위와 남은 작업은 미팅 후 기록합니다.</p>
 </article>
-<article id="meeting-dec24" class="chapter planpart" data-caption="12월 24일 미팅">
-<h3>12월 24일 시연과 추가 요청</h3>
-<p>원장님께 V16 프로토타입을 시연하고 홈페이지 리뉴얼 기획안을 발표했습니다. 마케팅팀이 실제로 일하는 순서와 시연 화면에서 보완할 내용을 확인했습니다.</p>
-<table><colgroup><col style="width:24%"><col style="width:76%"></colgroup><thead><tr><th scope="col">구분</th><th scope="col">논의한 내용</th></tr></thead><tbody>
-<tr><td data-th="구분">지점 블로그 운영</td><td data-th="논의 내용">검색어와 순위를 확인해 제목을 정하고 지점별로 글을 배정한 뒤, 발행 여부와 통계를 확인해 월간 보고서를 만드는 절차를 들었습니다.</td></tr>
-<tr><td data-th="구분">추가 요청</td><td data-th="논의 내용">지점별 작업표, 블로그 통계와 월간 보고, 진료 중 저장한 사례를 활용한 글쓰기를 구체화했습니다. 상위 노출 글 분석과 강의 내용을 원고에 적용하는 방법도 논의했습니다.</td></tr>
-<tr><td data-th="구분">현장에서 받은 자료</td><td data-th="논의 내용">업무 파악에 필요한 자료를 미팅 중 카카오톡으로 받았습니다.</td></tr>
-<tr><td data-th="구분">후속 확인</td><td data-th="논의 내용">선호·비선호 원고, AI 작성·수정 사례와 3Q 분석 자료를 추가로 받기로 했습니다. 한차트클라우드의 진료 기록 제공 방식도 확인하기로 했습니다.</td></tr>
-</tbody></table>
-<p><a href="#day-2026-12-24-meeting">1주차 미팅 기록</a> · <a href="#day-2026-12-28-minutes">12월 28일 회의록 공유</a> · <a href="#day-2026-12-29-meeting">12월 29일 V20 반영</a></p>
-</article>
+<article id="plan-lessons" class="chapter planpart plan-lessons" data-start="2027-01-11" data-caption="마케팅 강의 적용"><h3>이상한 마케팅 강의 적용 일정</h3><table class=""><colgroup><col style="width:74%"><col style="width:26%"></colgroup><thead><tr><th scope="col">적용 항목</th><th scope="col">일정</th></tr></thead><tbody><tr><td data-th="적용 항목">3Q 분석으로 환자의 질문과 콘텐츠 주제 선정</td><td data-th="일정">1/11</td></tr><tr><td data-th="적용 항목">키워드 선정과 제목 만들기</td><td data-th="일정">1/12</td></tr><tr><td data-th="적용 항목">블로그 글의 구성과 이야기 전개</td><td data-th="일정">1/13</td></tr><tr><td data-th="적용 항목">검색 상위 글 3편 자동 수집·직접 선택, 초안과 비교해 빠진 설명 보완</td><td data-th="일정">1/14</td></tr><tr><td data-th="적용 항목">의료광고 표현 검수와 직원·AI 원고 품질 비교</td><td data-th="일정">1/14~1/15</td></tr><tr><td data-th="적용 항목">목표 키워드와 실제 유입 검색어 비교</td><td data-th="일정">1/22~1/29</td></tr><tr><td data-th="적용 항목">숏츠 구성과 롱폼 장면 재활용</td><td data-th="일정">1/25~2/4</td></tr></tbody></table></article>
+<article id="plan-pilot" class="chapter planpart plan-pilot" data-start="2027-01-18" data-caption="블로그 발행·성과 확인"><h3>블로그는 1월 중순부터 발행</h3><p>1월 18일과 19일에 올린 두 편은 2월 19일까지 30일 성과를 확인할 수 있습니다.</p><table class="obs"><colgroup><col style="width:30%"><col style="width:30%"><col style="width:40%"></colgroup><thead><tr><th scope="col">시범 발행일</th><th scope="col">7일분 성과 확인</th><th scope="col">30일분 성과 확인</th></tr></thead><tbody><tr><td data-th="시범 발행일">1월 18일</td><td data-th="7일분 성과 확인">1월 26일</td><td data-th="30일분 성과 확인">2월 18일</td></tr><tr><td data-th="시범 발행일">1월 19일</td><td data-th="7일분 성과 확인">1월 27일</td><td data-th="30일분 성과 확인">2월 19일</td></tr><tr><td data-th="시범 발행일">1월 21일</td><td data-th="7일분 성과 확인">1월 29일</td><td data-th="30일분 성과 확인">2월 21일 <small>일정 종료 후</small></td></tr></tbody></table><p class="note">발행 다음 날부터 7일 또는 30일이 지난 뒤, 다음 날 통계가 들어오는 일정입니다. 발행일이 바뀌면 엑셀에서 확인일도 바뀝니다.</p></article>
+<article id="plan-goals" class="chapter planpart plan-goals" data-start="2027-02-19" data-caption="최종 결과물"><h3>2월 19일 최종 결과물</h3><table class=""><colgroup><col style="width:23%"><col style="width:77%"></colgroup><thead><tr><th scope="col">구분</th><th scope="col">2월 19일 완료 목표</th></tr></thead><tbody><tr><td data-th="구분">블로그</td><td data-th="2월 19일 완료 목표">AI로 작성하고 검수한 원고 <b>6편</b></td></tr><tr><td data-th="구분">숏츠</td><td data-th="2월 19일 완료 목표">기존 영상 편집, 블로그 원고 활용, 롱폼 재편집으로 <b>각 1편씩 총 3편</b></td></tr><tr><td data-th="구분">롱폼</td><td data-th="2월 19일 완료 목표">음성·이미지·자막을 넣은 <b>3~5분 영상 1편</b></td></tr><tr><td data-th="구분">키워드 관리</td><td data-th="2월 19일 완료 목표">검색 광고 포함 상위 10위 자동 확인, 키워드 선정, 제목 생성과 지점별 일괄 배정</td></tr><tr><td data-th="구분">지점별 업무 관리</td><td data-th="2월 19일 완료 목표">14개 지점에 주 3편씩 총 42편을 배정하는 테스트</td></tr><tr><td data-th="구분">성과 분석</td><td data-th="2월 19일 완료 목표">매일 통계를 갱신하고 콘텐츠별 성과와 작성에 사용한 자료 비교</td></tr><tr><td data-th="구분">프롬프트 관리</td><td data-th="2월 19일 완료 목표">원고별 프롬프트 버전과 수정 이력 확인, 같은 자료로 만든 결과 비교</td></tr><tr><td data-th="구분">실무 테스트</td><td data-th="2월 19일 완료 목표">김현우 대리와 황승빈 PD의 실무 테스트, 직원·AI 원고 품질과 수정 시간 비교</td></tr><tr><td data-th="구분">운영 준비</td><td data-th="2월 19일 완료 목표">시스템 배포와 접근 권한 설정, 실패 작업 재실행, API 사용량·비용 확인과 백업 복구</td></tr></tbody></table><p class="note">공개가 결정된 글과 영상만 발행합니다. 14개 지점은 작업표 배정을 시험하고 실제 발행은 분당점부터 시작합니다.</p></article>
 </section>
 <section id="integration">
 <div class="sec"><span>개발 준비</span> 2026. 12. 30.</div>
@@ -1770,9 +1779,17 @@ const escLink=(id,txt)=>'<a href="#'+id+'">'+txt+'</a>';
 items.forEach((sec,i)=>{
  const title=sec.querySelector('h2'),chapters=Array.from(sec.querySelectorAll('.chapter'));
  const names=[['담당 지점','김현우 대리','황승빈 PD','손은진 대리','파일 형식'],['두 강의 비교','3Q 적용','카드뉴스 사례'],['발행 글 6편','참고 원고 4편','피드백 10건','유형별 예시','AI 요청문 4종'],['저장 항목','원고 196개','논문 15건','샘플 29건'],['제목 후보 133개','주간 예시 42편'],['통계 원본 9개','브랜드 검색량','연결 기준'],[],['블로그 작업표','블로그 통계·월간 보고','환자 사례 관리']];
- let inner=chapters.map((a,j)=>{if(!a.id)a.id=sec.id+'-'+(j+1);return escLink(a.id,a.dataset.caption||names[i]?.[j]||a.querySelector('h3').textContent)}).join('');
+ let inner=chapters.map((a,j)=>{
+   if(!a.id)a.id=sec.id+'-'+(j+1);
+   const caption=a.dataset.caption||names[i]?.[j]||a.querySelector('h3').textContent;
+   const day=sec.id==='schedule'&&a.dataset.start;
+   const date=day?'<time datetime="'+day+'">'+day.slice(5).split('-').map(Number).join('/')+'</time> ':'';
+   return escLink(a.id,date+caption);
+ }).join('');
  if(sec.id==='demo')inner=escLink('r11','V20 직접 시연')+escLink('r12','블로그 업무 예시')+inner;
- if(sec.id==='schedule')sec.querySelector('.planblock').insertAdjacentHTML('afterend','<div class="subnav">'+inner+'</div>');else if(sec.id==='team')sec.querySelector('#r01').insertAdjacentHTML('afterbegin','<div class="subnav">'+inner+'</div>');else title.insertAdjacentHTML('afterend','<div class="subnav">'+inner+'</div>');
+ if(sec.id==='schedule')sec.querySelector('.planblock').insertAdjacentHTML('afterend','<div class="subnav" id="schedule-details" role="navigation" aria-label="시작일 순 상세 일정">'+inner+'</div>');
+ else if(sec.id==='team')sec.querySelector('#r01').insertAdjacentHTML('afterbegin','<div class="subnav">'+inner+'</div>');
+ else title.insertAdjacentHTML('afterend','<div class="subnav">'+inner+'</div>');
  if(sec.id==='schedule')return;
  const prev=items[i-1],next=i<7?items[i+1]:null;
  const short=['마케팅팀 업무 분석','마케팅 강의 분석','작성·검수 가이드','지식베이스 설계','키워드와 작업표','통계와 성과 분석','프로토타입','회의 요청 3건의 프로토타입 반영 내용'];
