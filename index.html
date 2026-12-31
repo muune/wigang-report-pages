@@ -64,7 +64,7 @@ figcaption{font-size:15px;color:#39564b;padding:19px 24px 10px}figcaption strong
 .runline{border-bottom:1px solid var(--line);padding:25px 0 19px;gap:30px}.runline button{border-radius:7px;color:white;background:var(--tone);padding:11px 19px;white-space:nowrap;font-size:15px;font-weight:700}.runline button:hover{background:var(--forest)}.runline button span{margin-left:11px}
 .request{border-radius:10px;background:#f0f6ee;padding:24px 28px}.request ol{margin:12px 0 0;padding-left:20px}.request li{padding-left:5px;margin-top:8px;font-size:15px}.request li b{margin-right:10px}.request li::marker{color:var(--tone);font-weight:bold}
 .space{margin:31px 0 14px}.space small{margin-left:12px;font-weight:500;letter-spacing:0}.dates{border-top:1.5px solid #295d4c}.dates>div{border-bottom:1px solid var(--line);padding:17px 9px;display:grid;grid-template-columns:145px 1fr;gap:15px}.dates b{font-feature-settings:"tnum";font-size:15px;color:var(--tone)}.dates p{font-size:15px;line-height:1.7;margin-top:4px}.focusdate{background:#f4f8f2}
-.contents{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(7,auto);gap:0 36px}.contents a{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding:13px 2px;font-size:14.5px}.contents a:after{content:"↗";color:#688778;margin-left:auto}
+.contents{column-count:2;column-gap:36px}.contents a{display:flex;align-items:center;gap:12px;break-inside:avoid;border-top:1px solid var(--line);padding:13px 2px;font-size:14.5px;word-break:keep-all;overflow-wrap:anywhere}.contents i{flex:0 0 18px;white-space:nowrap}.contents a:after{content:"↗";color:#688778;margin-left:auto;flex:none}
 footer{margin-top:50px;font-size:13px;color:#60736b}footer a{white-space:nowrap}
 dialog{padding:0;inset:0;max-width:none;max-height:none;width:100%;height:100%;height:100dvh;margin:0;color:white;background:#102d26;border:none}
 dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#102d26}dialog header{padding:10px 21px;font-size:14px;justify-content:flex-start;background:var(--forest);min-height:54px}dialog header button{background:#f9fff9;color:#0f392c;border-radius:6px;padding:5px 12px;font-weight:700}dialog header strong{color:white}#popHint{font-size:13px;margin-left:auto;color:#d3e9dd}
@@ -82,7 +82,7 @@ h1{font-size:29px;letter-spacing:-.06em;line-height:1.39}h2{font-size:23px}h3{fo
 .proposal{margin:21px 0 27px;padding:17px 18px}.proposal strong{font-size:16px}.below{align-items:flex-start;flex-direction:column;gap:6px}.story,.request,.kbcase{padding:19px}.sequence{grid-template-columns:1fr 1fr}.sequence div{padding:11px 0}.sequence div+div:before{display:none}.sequence div:nth-child(2n){padding-left:8px}.twocol,.charts,.quotes{grid-template-columns:1fr;gap:13px}.quotes div{padding:18px 22px}.twocol div+div{padding:14px 0 0;border:0;border-top:1px solid var(--line)}
 .kbhead,.runline{align-items:flex-start;flex-direction:column;gap:14px}.kbrow{display:block;font-size:14.5px}.kbrow b{display:block;margin-bottom:5px}.charts>div{padding:18px}.facts{display:grid;gap:5px}.gallerynav{display:grid;grid-template-columns:repeat(3,1fr);padding:0 6px}.gallerynav button{font-size:13px;padding:10px 0 8px}.pager,figcaption{padding-inline:15px}figure button{padding:5px}.pager{gap:8px}
 .detail{padding:0 0 14px}summary{font-size:15px}table,thead,tbody,tr,td,th{display:block;width:auto!important;border:0}table thead{display:none}table tr{border-top:1px solid var(--line);padding:12px 0}td,th{padding:2px 0}td:before{content:attr(data-th) "　";font-size:13px;color:var(--tone);font-weight:700}
-.trace{display:grid;gap:5px}.trace span{font-size:0}.trace span:after{content:'↓';font-size:14px}.dates>div{grid-template-columns:1fr;gap:4px}.contents{display:block}dialog header{gap:6px 12px;padding:8px 12px;flex-wrap:wrap;font-size:13px}#popHint{width:100%;font-size:12px}footer{align-items:flex-start}.request li b{display:block}
+.trace{display:grid;gap:5px}.trace span{font-size:0}.trace span:after{content:'↓';font-size:14px}.dates>div{grid-template-columns:1fr;gap:4px}.contents{column-count:1}dialog header{gap:6px 12px;padding:8px 12px;flex-wrap:wrap;font-size:13px}#popHint{width:100%;font-size:12px}footer{align-items:flex-start}.request li b{display:block}
 }
 @media screen and (min-width:691px){.summary a{grid-template-columns:118px 1fr;padding:17px 5px;gap:16px}}
 
@@ -450,7 +450,60 @@ html:not(.wired) #pick-schedule:checked~main>section#schedule{display:block!impo
   .workTotal progress{order:3;flex-basis:100%}
   .workHead>b{font-size:17px}
 }
-@media print{.workBox details,.workTotal progress{display:none}.workRow{break-inside:avoid}}</style><style>
+@media print{.workBox details,.workTotal progress{display:none}.workRow{break-inside:avoid}}
+
+/* System choices and the boundary between the admin app and the public site. */
+.plan-tools details{scroll-margin-top:86px}
+.plan-tools details>summary{justify-content:flex-start;word-break:keep-all}
+.plan-tools details>summary::after{margin-left:auto;padding-left:12px}
+.plan-tools details p{font-size:15px;line-height:1.72}
+.plan-tools button[data-launch]{color:var(--tone);font-weight:700;text-align:left;text-decoration:underline;text-underline-offset:4px}
+.plan-tools button[data-launch]::after{content:" ↗";white-space:nowrap}
+.systemMap{margin:20px 0 12px;border:1px solid #cbdfd4;border-radius:10px;overflow:hidden;font-size:14px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+.systemMap figcaption,.systemStore{display:flex;align-items:baseline;gap:8px 20px;flex-wrap:wrap;padding:12px 20px}
+.systemMap figcaption{background:var(--forest);color:white;justify-content:space-between}
+.systemMap figcaption strong{color:inherit;font-size:16px}
+.systemMap figcaption span{font-size:13px;color:#e0efe9}
+.systemRoute{display:grid;grid-template-columns:1fr 1.15fr 1fr;column-gap:50px;margin:0 20px;padding:17px 0}
+.systemRoute>div{position:relative}
+.systemMap b{display:block;color:var(--tone);font-size:15px;margin-bottom:2px}
+.systemRoute span{display:block;font:inherit;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:7px}
+.systemRoute>div+div::before{content:"→";position:absolute;left:-36px;top:50%;transform:translateY(-50%);color:#51856d;font-size:21px}
+.systemStore{background:var(--mint);border-top:1px solid #cbdfd4}
+.systemStore span{flex:1 1 320px}
+.plan-tools .systemChoices td{word-break:keep-all;overflow-wrap:anywhere}
+.plan-tools .systemPrices td:nth-child(3){font-weight:650;font-variant-numeric:tabular-nums}
+.systemReasons{margin:0 0 12px;font-size:14px;line-height:1.7}
+.systemReasons>div{display:grid;grid-template-columns:25% 1fr;gap:18px;padding:11px 10px;border-top:1px solid var(--line)}
+.systemReasons dt{font-weight:650;color:var(--forest)}
+.systemReasons dd{margin:0}
+.plan-tools code{font-size:.9em;overflow-wrap:anywhere}
+@media screen and (max-width:740px){
+ .systemMap figcaption,.systemStore{padding:10px 14px;gap:2px 10px}
+ .systemRoute{grid-template-columns:1fr;row-gap:23px;margin:0 14px;padding:13px 0}
+ .systemRoute>div+div::before{content:"↓";top:-26px;left:0;transform:none;font-size:17px}
+ .systemRoute span{display:inline;margin:0 0 0 7px}
+ .systemRoute b{display:inline}
+ .systemRoute span::after{display:block;content:"";margin-bottom:3px}
+ .systemReasons>div{grid-template-columns:1fr;gap:3px;padding:10px 0}
+ .plan-tools details td{line-height:1.65}
+}
+@media print{
+ .sheet[data-schedule] .planpart.plan-tools,.sheet .plan-tools details{break-inside:auto}
+ .sheet .plan-tools :is(summary,h3){break-after:avoid}
+ .sheet .plan-tools details summary::after,.sheet .plan-tools button[data-launch]::after{display:none}
+ .sheet .plan-tools button[data-launch]{display:inline;color:inherit;text-decoration:none}
+ .sheet .plan-tools tr,.sheet .systemMap,.sheet .systemReasons>div{break-inside:avoid}
+ .sheet .plan-tools h4{break-after:avoid;font-size:11pt;margin:8pt 0 3pt}
+ .sheet .systemReasons,.sheet .systemRoute span{font-size:9pt}
+ .sheet .systemReasons>div{padding:4pt 0;gap:6pt}
+ .sheet .systemMap{margin:6pt 0;font-size:9pt}
+ .sheet .systemMap b,.sheet .systemMap figcaption strong{font-size:10pt}
+ .sheet .systemMap figcaption,.sheet .systemMap figcaption span{color:var(--forest);background:transparent}
+ .sheet .systemMap figcaption,.sheet .systemStore{padding:4pt 9pt}
+ .sheet .systemRoute{margin:0 9pt;padding:5pt 0;column-gap:36px}
+ .sheet .systemRoute>div+div::before{left:-27px}
+}</style><style>
 #r11.runline{background:#eff6f0;border:1px solid #dbe9de;border-radius:12px;padding:20px 22px;margin:20px 0 13px}
 #r11 h3{font-size:20px;margin:0 0 5px}#r11 p{font-size:15px;margin:0;color:#3b5b51}
 .demoStarts{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
@@ -624,6 +677,7 @@ html:not(.wired) #pick-schedule:checked~main>section#schedule{display:block!impo
 #status .actuals :is(td,th){width:auto;text-align:left;border:0;border-bottom:1px solid #dae5df;vertical-align:middle;padding:14px 13px;line-height:1.55;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;color:#1d3930;font-size:15px}
 #status .actuals th{font-weight:650;color:#456558;background:#f0f5f1;font-size:13px;padding-block:10px}
 #status .actuals td{font-weight:450;background:none}
+#status .actuals tfoot td{background:var(--fog);border-top:2px solid #b8cdc3}
 #status .actuals td:first-child{font:500 14px/1.5 Arial,sans-serif;letter-spacing:0;font-variant-numeric:tabular-nums;color:#4e675e}
 #status .actuals tbody tr:hover{background:#f8fbf8}
 #status .actuals .openTask{font-weight:600;color:var(--ink);text-decoration:none;font-size:15px}
@@ -645,7 +699,9 @@ html:not(.wired) #pick-schedule:checked~main>section#schedule{display:block!impo
  .dashStats a{border:0;grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center}
  .dashStats a b{grid-row:1;grid-column:2}.dashStats progress{grid-column:1/-1}
  #status .resultHead{margin-top:24px}#status h2{font-size:19px}
- #status table.actuals,#status table.actuals tbody{display:block;width:100%}
+ #status table.actuals,#status table.actuals tbody,#status table.actuals tfoot{display:block;width:100%}
+ #status .actuals tfoot{background:var(--fog);border-top:1px solid #b8cdc3}
+ #status .actuals tfoot td{border:0}
  #status .actuals :is(thead,colgroup){display:none}
  #status .actuals tr{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:5px;border-bottom:1px solid var(--line);padding:13px 0}
  #status .actuals td{display:block;border:none;padding:0;min-width:0}
@@ -672,7 +728,7 @@ html:not(.wired) #pick-schedule:checked~main>section#schedule{display:block!impo
 <div class="railhead">보고서 목차</div>
 <nav aria-label="보고서 목차"><a href="#status" aria-current="location"><i aria-hidden="true">01</i>프로젝트 진행 현황</a><a href="#schedule"><i aria-hidden="true">02</i>제작 일정표</a><a href="#rank-check"><i aria-hidden="true">03</i>검색 순위 자동 측정</a><a href="#research"><i aria-hidden="true">04</i>콘텐츠 자동화 조사 자료</a><a href="#integration"><i aria-hidden="true">05</i>데이터 저장과 외부 연동</a><a href="#demo"><i aria-hidden="true">06</i>프로토타입 및 개발 화면</a><a href="#index"><i aria-hidden="true">07</i>참고 자료</a></nav>
 <div class="railfoot"><div><i id="bar"></i></div>
-<span>최근 수정　2026. 12. 30.</span></div>
+<span>최근 수정　2026. 12. 31.</span></div>
 </aside>
 <div class="mobile"><a href="#status">위강한의원 <span>콘텐츠 자동화 시스템</span></a><button id="menu" aria-expanded="false" aria-controls="rail">목차 열기</button></div>
 <button type="button" id="scrim" hidden aria-label="목차 닫기"></button>
@@ -680,9 +736,9 @@ html:not(.wired) #pick-schedule:checked~main>section#schedule{display:block!impo
 <div class="top"><span>위강한의원　 /　 프로젝트 보고서</span><button id="print" title="본문과 상세 자료를 함께 인쇄합니다"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 6V2h10v4M5 15H2V6h16v9h-3M5 11h10v7H5zM14 8.5h2"/></svg> 인쇄 · PDF 저장</button></div>
 <section id="status">
 <div class="cover"><div class="eyebrow">2026.12.21　–　2027.02.19</div><h1>위강한의원 콘텐츠 자동화 시스템</h1></div>
-<div class="dashStats"><div><span>전체 일정</span><b>9주</b></div><div><span>현재 단계</span><b>2주차</b></div><div><span>이번 주 목표</span><b>검색 순위 측정, 블로그 통계 자동 수집·분석, CRM 이미지 키워드 추출 및 시스템 구성안 정리</b></div><a href="#schedule"><span>이번 주 작업　9 / 12 완료</span><progress value="9" max="12" aria-label="이번 주 진행률"></progress><b>제작 일정표 →</b></a></div>
+<div class="dashStats"><div><span>전체 일정</span><b>9주</b></div><div><span>현재 단계</span><b>2주차</b></div><div><span>이번 주 목표</span><b>검색 순위 측정, 블로그 통계 자동 수집·분석, CRM 이미지 키워드 추출 및 시스템 구성안 정리</b></div><a href="#schedule"><span>이번 주 작업　10 / 12 완료</span><progress value="10" max="12" aria-label="이번 주 진행률"></progress><b>제작 일정표 →</b></a></div>
 <div class="resultHead"><h2>최근 작업 결과</h2><a href="#schedule">전체 일정 →</a></div>
-<table class="actuals"><colgroup><col style="width:11%"><col style="width:47%"><col style="width:15%"><col style="width:27%"></colgroup><thead><tr><th>날짜</th><th>작업 내용</th><th>상태</th><th>산출물</th></tr></thead><tbody><tr><td><time datetime="2026-12-28">12/28</time></td><td><a class="openTask" href="#team">담당자별 업무 파악 및 공유 드라이브 조사</a></td><td><span class="stage" data-state="완료">완료</span></td><td><div class="artLinks"><a href="#team">업무 분석 자료<span aria-hidden="true"> ↗</span></a> <a href="#r04">구글 드라이브 자료 찾기<span aria-hidden="true"> ↗</span></a></div></td></tr><tr><td><time datetime="2026-12-28">12/28</time></td><td><a class="openTask" href="#lesson">이상한 마케팅 강의 94편 분석</a></td><td><span class="stage" data-state="완료">완료</span></td><td><div class="artLinks"><a href="#lesson">이상한 마케팅 강의 적용안<span aria-hidden="true"> ↗</span></a></div></td></tr><tr><td><time datetime="2026-12-28">12/28</time></td><td><a class="openTask" href="https://getupnote.com/share/notes/VRUrwypytCcOBUDEpq4fx4RSfpW2/01a2ba54-4a88-7233-a46f-183abe538e7c" target="_blank" rel="noopener noreferrer">회의록 정리 및 공유</a></td><td><span class="stage" data-state="완료">완료</span></td><td><div class="artLinks"><a href="https://getupnote.com/share/notes/VRUrwypytCcOBUDEpq4fx4RSfpW2/01a2ba54-4a88-7233-a46f-183abe538e7c" target="_blank" rel="noopener noreferrer">12월 24일 회의록<span aria-hidden="true"> ↗</span></a></div></td></tr><tr><td><time datetime="2026-12-29">12/29</time></td><td><a class="openTask" href="#writing">콘텐츠 작성·검수 가이드</a></td><td><span class="stage" data-state="완료">완료</span></td><td><div class="artLinks"><a href="#writing">작성·검수 가이드<span aria-hidden="true"> ↗</span></a></div></td></tr><tr><td><time datetime="2026-12-29">12/29</time></td><td><a class="openTask" href="#knowledge">지식베이스 설계</a></td><td><span class="stage" data-state="완료">완료</span></td><td><div class="artLinks"><a href="#knowledge">지식베이스 설계안<span aria-hidden="true"> ↗</span></a></div></td></tr><tr><td><time datetime="2026-12-29">12/29</time></td><td><a class="openTask" href="#schedule">9주 제작 일정 수립</a></td><td><span class="stage" data-state="완료">완료</span></td><td><div class="artLinks"><a href="#schedule">9주 제작 일정표<span aria-hidden="true"> ↗</span></a></div></td></tr><tr><td><time datetime="2026-12-29">12/29</time></td><td><a class="openTask" href="#v20-changes">12월 24일 회의 요청 3건을 V20 프로토타입에 반영</a></td><td><span class="stage" data-state="완료">완료</span></td><td><div class="artLinks"><a href="#branch-planning">블로그 작업표<span aria-hidden="true"> ↗</span></a> <a href="#branch-report">블로그 통계·월간 보고<span aria-hidden="true"> ↗</span></a> <a href="#case-flow">환자 사례 관리<span aria-hidden="true"> ↗</span></a></div></td></tr><tr><td><time datetime="2026-12-30">12/30</time></td><td><a class="openTask" href="#integration">실제 데이터 저장과 외부 연동에 필요한 기능 정리</a></td><td><span class="stage" data-state="완료">완료</span></td><td><div class="artLinks"><a href="#integration">저장·연동 설계안<span aria-hidden="true"> ↗</span></a> <a href="#integration-ranking">순위 판정 예시<span aria-hidden="true"> ↗</span></a></div></td></tr><tr><td><time datetime="2026-12-30">12/30</time></td><td><a class="openTask" href="#rank-check">네이버 블로그 검색 순위 자동 측정 기능 개발</a></td><td><span class="stage" data-state="완료">완료</span></td><td><div class="artLinks"><a href="#rank-check">개발 결과<span aria-hidden="true"> ↗</span></a> <a href="#rank-screen">순위 관리 화면<span aria-hidden="true"> ↗</span></a> <a href="#rank-results">실측 결과<span aria-hidden="true"> ↗</span></a></div></td></tr><tr><td><time datetime="2026-12-31">12/31</time></td><td><a class="openTask" href="#plan-stats">블로그 통계 3종 자동 수집·저장 및 엑셀 분석</a></td><td><span class="stage" data-state="진행 중">진행 중</span></td><td><div class="artLinks"><a href="#plan-stats">통계 수집·분석 테스트<span aria-hidden="true"> ↗</span></a> <a href="#plan-tools">기술 비교 기준<span aria-hidden="true"> ↗</span></a> <a href="#plan-meeting">1월 5일 시연 순서<span aria-hidden="true"> ↗</span></a></div></td></tr><tr><td><time datetime="2026-12-31">12/31</time></td><td><a class="openTask" href="#day-2026-12-31-crm">CRM 이미지 키워드 추출 및 자동 등록</a></td><td><span class="stage" data-state="예정">예정</span></td><td><div class="artLinks">—</div></td></tr></tbody></table>
+<table class="actuals"><colgroup><col style="width:11%"><col style="width:47%"><col style="width:15%"><col style="width:27%"></colgroup><thead><tr><th>날짜</th><th>작업 내용</th><th>상태</th><th>산출물</th></tr></thead><tbody><tr><td><time datetime="2026-12-31">12/31</time></td><td><a class="openTask" href="#plan-tools">전체 시스템 기술 조사 및 구성안 작성</a></td><td><span class="stage" data-state="완료">완료</span></td><td><div class="artLinks"><a href="#plan-tools">시스템 구성도와 선정 이유<span aria-hidden="true"> ↗</span></a> <a href="#system-screens">V20 시연 범위<span aria-hidden="true"> ↗</span></a> <a href="#system-cost">임대 서버 비용<span aria-hidden="true"> ↗</span></a></div></td></tr><tr><td><time datetime="2026-12-31">12/31</time></td><td><a class="openTask" href="#plan-stats">블로그 통계 3종 자동 수집·저장 및 엑셀 분석</a></td><td><span class="stage" data-state="진행 중">진행 중</span></td><td><div class="artLinks"><a href="#plan-stats">통계 수집·분석 테스트<span aria-hidden="true"> ↗</span></a> <a href="#plan-tools">기술 비교 기준<span aria-hidden="true"> ↗</span></a> <a href="#plan-meeting">1월 5일 시연 순서<span aria-hidden="true"> ↗</span></a></div></td></tr><tr><td><time datetime="2026-12-30">12/30</time></td><td><a class="openTask" href="#rank-check">네이버 블로그 검색 순위 자동 측정 기능 개발</a></td><td><span class="stage" data-state="완료">완료</span></td><td><div class="artLinks"><a href="#rank-check">개발 결과<span aria-hidden="true"> ↗</span></a> <a href="#rank-screen">순위 관리 화면<span aria-hidden="true"> ↗</span></a> <a href="#rank-results">실측 결과<span aria-hidden="true"> ↗</span></a></div></td></tr><tr><td><time datetime="2026-12-30">12/30</time></td><td><a class="openTask" href="#integration">실제 데이터 저장과 외부 연동에 필요한 기능 정리</a></td><td><span class="stage" data-state="완료">완료</span></td><td><div class="artLinks"><a href="#integration">저장·연동 설계안<span aria-hidden="true"> ↗</span></a> <a href="#integration-ranking">순위 판정 예시<span aria-hidden="true"> ↗</span></a></div></td></tr><tr><td><time datetime="2026-12-29">12/29</time></td><td><a class="openTask" href="#v20-changes">12월 24일 회의 요청 3건을 V20 프로토타입에 반영</a></td><td><span class="stage" data-state="완료">완료</span></td><td><div class="artLinks"><a href="#branch-planning">블로그 작업표<span aria-hidden="true"> ↗</span></a> <a href="#branch-report">블로그 통계·월간 보고<span aria-hidden="true"> ↗</span></a> <a href="#case-flow">환자 사례 관리<span aria-hidden="true"> ↗</span></a></div></td></tr><tr><td><time datetime="2026-12-29">12/29</time></td><td><a class="openTask" href="#schedule">9주 제작 일정 수립</a></td><td><span class="stage" data-state="완료">완료</span></td><td><div class="artLinks"><a href="#schedule">9주 제작 일정표<span aria-hidden="true"> ↗</span></a></div></td></tr><tr><td><time datetime="2026-12-29">12/29</time></td><td><a class="openTask" href="#knowledge">지식베이스 설계</a></td><td><span class="stage" data-state="완료">완료</span></td><td><div class="artLinks"><a href="#knowledge">지식베이스 설계안<span aria-hidden="true"> ↗</span></a></div></td></tr><tr><td><time datetime="2026-12-29">12/29</time></td><td><a class="openTask" href="#writing">콘텐츠 작성·검수 가이드</a></td><td><span class="stage" data-state="완료">완료</span></td><td><div class="artLinks"><a href="#writing">작성·검수 가이드<span aria-hidden="true"> ↗</span></a></div></td></tr><tr><td><time datetime="2026-12-28">12/28</time></td><td><a class="openTask" href="https://getupnote.com/share/notes/VRUrwypytCcOBUDEpq4fx4RSfpW2/01a2ba54-4a88-7233-a46f-183abe538e7c" target="_blank" rel="noopener noreferrer">회의록 정리 및 공유</a></td><td><span class="stage" data-state="완료">완료</span></td><td><div class="artLinks"><a href="https://getupnote.com/share/notes/VRUrwypytCcOBUDEpq4fx4RSfpW2/01a2ba54-4a88-7233-a46f-183abe538e7c" target="_blank" rel="noopener noreferrer">12월 24일 회의록<span aria-hidden="true"> ↗</span></a></div></td></tr><tr><td><time datetime="2026-12-28">12/28</time></td><td><a class="openTask" href="#lesson">이상한 마케팅 강의 94편 분석</a></td><td><span class="stage" data-state="완료">완료</span></td><td><div class="artLinks"><a href="#lesson">이상한 마케팅 강의 적용안<span aria-hidden="true"> ↗</span></a></div></td></tr><tr><td><time datetime="2026-12-28">12/28</time></td><td><a class="openTask" href="#team">담당자별 업무 파악 및 공유 드라이브 조사</a></td><td><span class="stage" data-state="완료">완료</span></td><td><div class="artLinks"><a href="#team">업무 분석 자료<span aria-hidden="true"> ↗</span></a> <a href="#r04">구글 드라이브 자료 찾기<span aria-hidden="true"> ↗</span></a></div></td></tr><tr><td><time datetime="2026-12-24">12/24</time></td><td><a class="openTask" href="https://getupnote.com/share/notes/VRUrwypytCcOBUDEpq4fx4RSfpW2/01a2ba54-4a88-7233-a46f-183abe538e7c" target="_blank" rel="noopener noreferrer">원장님 미팅 · V16 시연 및 홈페이지 기획안 발표</a></td><td><span class="stage" data-state="완료">완료</span></td><td><div class="artLinks"><a href="https://getupnote.com/share/notes/VRUrwypytCcOBUDEpq4fx4RSfpW2/01a2ba54-4a88-7233-a46f-183abe538e7c" target="_blank" rel="noopener noreferrer">12월 24일 회의록<span aria-hidden="true"> ↗</span></a> <a href="#meeting-dec24">추가 요청과 후속 작업<span aria-hidden="true"> ↗</span></a></div></td></tr><tr><td><time datetime="2026-12-24">12/24</time></td><td><a class="openTask" href="#renewal-plan">홈페이지 리뉴얼 기획안 작성</a></td><td><span class="stage" data-state="완료">완료</span></td><td><div class="artLinks"><a href="#renewal-plan">홈페이지 기획안 열기<span aria-hidden="true"> ↗</span></a></div></td></tr><tr><td><time datetime="2026-12-23">12/23</time></td><td><a class="openTask" href="#prototype-v16">콘텐츠 자동화 시스템 V16 프로토타입 제작</a></td><td><span class="stage" data-state="완료">완료</span></td><td><div class="artLinks"><a href="#prototype-v16">V16 프로토타입 열기<span aria-hidden="true"> ↗</span></a> <a href="#v16-features">V16 주요 기능<span aria-hidden="true"> ↗</span></a></div></td></tr><tr><td><time datetime="2026-12-21">12/21</time></td><td><a class="openTask" href="https://getupnote.com/share/notes/VRUrwypytCcOBUDEpq4fx4RSfpW2/01a29698-faf7-77b2-b6b3-0c3d2ccb75cc" target="_blank" rel="noopener noreferrer">12월 20일 회의록 정리 및 공유</a></td><td><span class="stage" data-state="완료">완료</span></td><td><div class="artLinks"><a href="https://getupnote.com/share/notes/VRUrwypytCcOBUDEpq4fx4RSfpW2/01a29698-faf7-77b2-b6b3-0c3d2ccb75cc" target="_blank" rel="noopener noreferrer">12월 20일 회의록<span aria-hidden="true"> ↗</span></a></div></td></tr></tbody><tfoot aria-label="다음 예정 작업"><tr><td><time datetime="2026-12-31">12/31</time></td><td><a class="openTask" href="#day-2026-12-31-crm">CRM 이미지 키워드 추출 및 자동 등록</a></td><td><span class="stage" data-state="예정">예정</span></td><td><div class="artLinks">—</div></td></tr></tfoot></table>
 <div class="reportActions"><a href="#plan-week-1">1주차 시연·기획 자료 →</a><a href="#research">콘텐츠 자동화 조사 자료 8종 →</a><a href="#demo">V20 시연 화면 →</a></div>
 <div class="catalog staticCatalog"><label for="pick-schedule"><i><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="2" y="4" width="16" height="14" rx="2"/><path d="M6 2v4m8-4v4M2 9h16M6 13h1m3 0h1"/></svg></i><b>콘텐츠 자동화 시스템 제작 일정표</b><span>12월 21일부터 2월 19일까지 9주간의 목표와 날짜별 할 일</span><em>→</em></label><label for="pick-team"><i>01</i><b>마케팅팀 업무 분석과 자료 검색</b><span>두 담당자가 맡은 14개 지점과 세 사람의 업무를 사례별로 정리했습니다. 업무 자료와 블로그, 공유 드라이브에서 원본을 바로 찾을 수 있습니다.</span><em>→</em></label><label for="pick-lesson"><i>02</i><b>이상한 마케팅 강의 적용안</b><span>94편의 강의를 위강의 실제 원고와 대조했습니다. 기존 글을 보완할지 판단하는 과정부터 문단 수정, 숏츠 구성과 성과 해석까지 예시로 살펴봤습니다.</span><em>→</em></label><label for="pick-writing"><i>03</i><b>콘텐츠 작성·검수 가이드</b><span>원고 10편과 원장님 피드백 10건을 비교해 검수 기준 8가지, 글 유형별 예시와 AI 요청문 4종을 정리했습니다.</span><em>→</em></label><label for="pick-knowledge"><i>04</i><b>지식베이스 설계안과 샘플</b><span>진료과목 21개와 지점 14곳을 기준으로 자료를 분류했습니다. 원고 제목 196개, 논문 15건과 작성용 샘플 29건을 검색할 수 있습니다.</span><em>→</em></label><label for="pick-keyword"><i>05</i><b>키워드 분석표와 제목 배정 예시</b><span>순위표와 발행 이력 409건을 대조했습니다. 키워드 133개와 검색 중심·정보 중심 제목, 한 주에 쓸 제목 42개의 예시를 담았습니다.</span><em>→</em></label><label for="pick-analysis"><i>06</i><b>성과 데이터 설계안과 월간 보고 예시</b><span>분당점 통계 파일 9개를 월간 보고서와 대조하고, 참고 자료부터 발행 글과 조회수까지 연결하는 방식을 정리했습니다.</span><em>→</em></label><label for="pick-demo"><i>07</i><b>콘텐츠 자동화 프로토타입</b><span>키워드 선정부터 원고 비교, 발행 등록, 아침 미팅, 월간 보고까지 이어지는 과정을 직접 볼 수 있게 만들었습니다.</span><em>→</em></label><label for="pick-v20-changes"><i>08</i><b>12월 24일 회의 요청 3건을 V20 프로토타입에 반영</b><span>V20 프로토타입에서 지점별 글 배정, 통계로 월간 보고서 작성, 환자 사례를 활용한 글쓰기를 시연할 수 있습니다.</span><em>→</em></label></div></section>
 <section id="research" hidden><div class="sec"><span>조사 자료</span>산출물 8종</div><h2>콘텐츠 자동화 조사 자료</h2><div class="quickpath shelfpad"><b>자료 바로가기</b><a href="#workdocs">업무 자료 <b>23</b></a><a href="#bloglinks">블로그 링크 <b>335</b></a><a href="#r04">공유 드라이브 <b>401</b></a><a class="planButton" href="#schedule"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="2" y="4" width="16" height="14" rx="2"/><path d="M6 2v4m8-4v4M2 9h16M6 13h1m3 0h1"/></svg>제작 일정표</a></div><div class="catalog"><a href="#team"><i>01</i><b>마케팅팀 업무 분석과 자료 검색</b><span>두 담당자가 맡은 14개 지점과 세 사람의 업무를 사례별로 정리했습니다. 업무 자료와 블로그, 공유 드라이브에서 원본을 바로 찾을 수 있습니다.</span><em>→</em></a><a href="#lesson"><i>02</i><b>이상한 마케팅 강의 적용안</b><span>94편의 강의를 위강의 실제 원고와 대조했습니다. 기존 글을 보완할지 판단하는 과정부터 문단 수정, 숏츠 구성과 성과 해석까지 예시로 살펴봤습니다.</span><em>→</em></a><a href="#writing"><i>03</i><b>콘텐츠 작성·검수 가이드</b><span>원고 10편과 원장님 피드백 10건을 비교해 검수 기준 8가지, 글 유형별 예시와 AI 요청문 4종을 정리했습니다.</span><em>→</em></a><a href="#knowledge"><i>04</i><b>지식베이스 설계안과 샘플</b><span>진료과목 21개와 지점 14곳을 기준으로 자료를 분류했습니다. 원고 제목 196개, 논문 15건과 작성용 샘플 29건을 검색할 수 있습니다.</span><em>→</em></a><a href="#keyword"><i>05</i><b>키워드 분석표와 제목 배정 예시</b><span>순위표와 발행 이력 409건을 대조했습니다. 키워드 133개와 검색 중심·정보 중심 제목, 한 주에 쓸 제목 42개의 예시를 담았습니다.</span><em>→</em></a><a href="#analysis"><i>06</i><b>성과 데이터 설계안과 월간 보고 예시</b><span>분당점 통계 파일 9개를 월간 보고서와 대조하고, 참고 자료부터 발행 글과 조회수까지 연결하는 방식을 정리했습니다.</span><em>→</em></a><a href="#demo"><i>07</i><b>콘텐츠 자동화 프로토타입</b><span>키워드 선정부터 원고 비교, 발행 등록, 아침 미팅, 월간 보고까지 이어지는 과정을 직접 볼 수 있게 만들었습니다.</span><em>→</em></a><a href="#v20-changes"><i>08</i><b>12월 24일 회의 요청 3건을 V20 프로토타입에 반영</b><span>V20 프로토타입에서 지점별 글 배정, 통계로 월간 보고서 작성, 환자 사례를 활용한 글쓰기를 시연할 수 있습니다.</span><em>→</em></a></div></section>
@@ -947,8 +1003,8 @@ html:not(.wired) #pick-schedule:checked~main>section#schedule{display:block!impo
 </section><section id="schedule" data-schedule="true"><label class="staticBack plainonly" for="pick-status">←　산출물 목록</label>
 <div class="sec"><span>9주</span>2026. 12. 21. – 2027. 2. 19.</div>
 <div class="resultHead"><h2>제작 일정표</h2></div>
-<p>아래 진행 상황은 2026.12.30 기준입니다. 주차를 누르면 날짜별 계획과 결과를 볼 수 있습니다.</p>
-<div class="workTotal"><b>전체 일정 53건 중 13건 완료</b><progress aria-label="완료한 일정" value="13" max="53"></progress>예정 39건 · 진행 중 1건</div>
+<p>아래 진행 상황은 2026.12.31 기준입니다. 주차를 누르면 날짜별 계획과 결과를 볼 수 있습니다.</p>
+<div class="workTotal"><b>전체 일정 53건 중 14건 완료</b><progress aria-label="완료한 일정" value="14" max="53"></progress>예정 38건 · 진행 중 1건</div>
 <ol class="techPath" aria-label="시연 기능 개발부터 제작 기술 선정까지"><li><strong>시연 기능 개발</strong><a href="#day-2026-12-31">12/31 통계 수집·분석</a> · <a href="#day-2026-12-31-crm">12/31 CRM 키워드</a></li>
 <li><strong>시연 준비</strong><a href="#day-2027-01-04">1/4 V20 연결</a></li>
 <li><strong>원장님 미팅</strong><a href="#day-2027-01-05">1/5 개발 기능 시연</a></li>
@@ -998,7 +1054,7 @@ html:not(.wired) #pick-schedule:checked~main>section#schedule{display:block!impo
     </td>
     <td class="taskOutputs" data-th="작업 산출물"><div class="workLinks"><a href="https://getupnote.com/share/notes/VRUrwypytCcOBUDEpq4fx4RSfpW2/01a2ba54-4a88-7233-a46f-183abe538e7c" target="_blank" rel="noopener noreferrer">12월 24일 회의록 ↗</a> <a href="#meeting-dec24">추가 요청과 후속 작업 ↗</a></div></td>
   </tr></tbody></table></div></details>
-<details class="planweek" id="plan-week-2"><summary class="plancols"><b>2주차<small class="weekCount">9/12 완료</small></b><time>12/28~12/31</time><strong>업무 분석과 시연 기능 개발</strong><span>검색 순위 측정, 블로그 통계 자동 수집·분석, CRM 이미지 키워드 추출 및 시스템 구성안 정리</span></summary><div class="daywrap"><table class="tasks"><colgroup><col style="width:13%"><col style="width:61%"><col style="width:26%"></colgroup><thead><tr><th scope="col">날짜·상태</th><th scope="col">작업 내용</th><th scope="col">작업 산출물</th></tr></thead><tbody><tr id="day-2026-12-28" data-day="1228">
+<details class="planweek" id="plan-week-2"><summary class="plancols"><b>2주차<small class="weekCount">10/12 완료</small></b><time>12/28~12/31</time><strong>업무 분석과 시연 기능 개발</strong><span>검색 순위 측정, 블로그 통계 자동 수집·분석, CRM 이미지 키워드 추출 및 시스템 구성안 정리</span></summary><div class="daywrap"><table class="tasks"><colgroup><col style="width:13%"><col style="width:61%"><col style="width:26%"></colgroup><thead><tr><th scope="col">날짜·상태</th><th scope="col">작업 내용</th><th scope="col">작업 산출물</th></tr></thead><tbody><tr id="day-2026-12-28" data-day="1228">
     <td data-th="날짜·상태"><span class="taskWhen"><time datetime="2026-12-28">12/28 (월)</time></span> <span class="workBadge done">✓ 완료</span></td>
     <td data-th="작업 내용"><strong class="taskTitle"><a href="#team">담당자별 업무 파악 및 공유 드라이브 조사</a></strong>
       <span class="taskDescription">담당자 3명의 역할과 14개 지점의 발행 절차를 정리하고, 관련 작업표와 업무일지를 연결했다.</span>
@@ -1087,12 +1143,12 @@ html:not(.wired) #pick-schedule:checked~main>section#schedule{display:block!impo
     <td class="taskOutputs" data-th="작업 산출물"><span class="noOutputs" aria-label="등록된 산출물 없음">—</span></td>
   </tr>
 <tr id="day-2026-12-31-tech" data-day="1231">
-    <td data-th="날짜·상태"><span class="taskWhen"><time datetime="2026-12-31">12/31 (목)</time></span> <span class="workBadge todo">예정</span></td>
-    <td data-th="작업 내용"><strong class="taskTitle">전체 시스템 기술 조사 및 구성안 작성</strong>
-      <span class="taskDescription">V20에서 재사용할 화면을 정하고 서버, DB, 파일 저장소, 예약 작업과 배포 방식의 개발 난이도와 월 비용을 비교한다. 본사에 통계 수집 환경과 필요한 권한을 확인한다.</span>
-      <dl class="taskDetails"><dt>완료 기준</dt><dd>시연에 쓸 기술 후보와 선정 근거를 구성도에 정리한다. 통계 자동 다운로드를 다시 시험하기 전에 확인할 조건을 구분한다.</dd></dl>
+    <td data-th="날짜·상태"><span class="taskWhen"><time datetime="2026-12-31">12/31 (목)</time></span> <span class="workBadge done">✓ 완료</span></td>
+    <td data-th="작업 내용"><strong class="taskTitle"><a href="#plan-tools">전체 시스템 기술 조사 및 구성안 작성</a></strong>
+      <span class="taskDescription">V20의 업무 화면 4개를 바탕으로 운영 기술을 선정하고 홈페이지와 공유할 기능을 정리했다. 개발과 시연은 기존 PC에서 진행하고 인계 전에 서버를 임대한다.</span>
+      <dl class="taskDetails"><dt>작업 계획</dt><dd>V20에서 재사용할 화면을 정하고 서버, DB, 파일 저장소, 예약 작업과 배포 방식의 개발 난이도와 월 비용을 비교한다.</dd><dt>완료 기준</dt><dd>시연에 쓸 기술 후보와 선정 근거를 구성도에 정리한다.</dd></dl>
     </td>
-    <td class="taskOutputs" data-th="작업 산출물"><span class="noOutputs" aria-label="등록된 산출물 없음">—</span></td>
+    <td class="taskOutputs" data-th="작업 산출물"><div class="workLinks"><a href="#plan-tools">시스템 구성도와 선정 이유 ↗</a> <a href="#system-screens">V20 시연 범위 ↗</a> <a href="#system-cost">임대 서버 비용 ↗</a></div></td>
   </tr></tbody></table></div></details>
 <details class="planweek" id="plan-week-3"><summary class="plancols"><b>3주차<small class="weekCount">0/8 완료</small></b><time>1/4~1/8</time><strong>개발 기능 시연과 기술 최종 선정</strong><span>1월 5일 원장님 미팅, 원고·20초 영상 제작 테스트와 월 운영비 산출</span></summary><div class="daywrap"><table class="tasks"><colgroup><col style="width:13%"><col style="width:61%"><col style="width:26%"></colgroup><thead><tr><th scope="col">날짜·상태</th><th scope="col">작업 내용</th><th scope="col">작업 산출물</th></tr></thead><tbody><tr id="day-2027-01-04" data-day="0104">
     <td data-th="날짜·상태"><span class="taskWhen"><time datetime="2027-01-04">1/4 (월)</time></span> <span class="workBadge todo">예정</span></td>
@@ -1431,8 +1487,8 @@ html:not(.wired) #pick-schedule:checked~main>section#schedule{display:block!impo
 <table><colgroup><col style="width:18%"><col style="width:82%"></colgroup>
 <thead><tr><th scope="col">일정</th><th scope="col">운영 검증 계획</th></tr></thead><tbody>
 <tr><td data-th="일정"><a href="#day-2027-01-14">1/14</a></td><td data-th="운영 검증 계획">같은 키워드로 검색한 상위 글 3편에서 공통 질문을 찾고, 초안에 빠진 내용이 있는지 확인한다.</td></tr>
-<tr><td data-th="일정"><a href="#day-2027-01-15">1/15</a></td><td data-th="운영 검증 계획">비공개 시험 글의 PC·모바일 서식을 확인하고, 순위 측정과 통계 수집이 예약대로 실행되는지 점검한다.</td></tr>
-<tr><td data-th="일정"><a href="#day-2027-01-18">1/18</a></td><td data-th="운영 검증 계획">분당점 첫 글의 주소와 발행 시각을 작업표에 기록한다. 검색어 20개의 순위와 분당점 전날 통계를 매일 자동 수집한다.</td></tr>
+<tr><td data-th="일정"><a href="#day-2027-01-15">1/15</a></td><td data-th="운영 검증 계획">비공개 시험 글의 PC·모바일 서식을 확인하고, 시험 자료로 예약 실행과 누락분 처리를 점검한다.</td></tr>
+<tr><td data-th="일정"><a href="#day-2027-01-18">1/18</a></td><td data-th="운영 검증 계획">분당점 첫 글의 주소와 발행 시각을 기록한다. 자동화 허용 범위를 확인한 뒤 검색어 20개 순위와 분당점 전날 통계의 자동 수집을 각각 시작한다. 확인 전에는 담당자가 제공한 자료로 집계한다.</td></tr>
 <tr><td data-th="일정"><a href="#day-2027-01-19">1/19~21</a></td><td data-th="운영 검증 계획">자동 측정 순위를 같은 시각의 PC 검색 결과와 대조한다. <a href="#day-2027-01-20">통계는 원본 파일과 비교</a>하고 <a href="#day-2027-01-21">누락된 건만 다시 처리</a>한다.</td></tr>
 <tr><td data-th="일정"><a href="#day-2027-01-22">1/22</a></td><td data-th="운영 검증 계획">광고 누락과 글 주소 인식 오류를 수정한다. 자동 생성한 분당점 11월 보고서의 수치를 기존 월간 보고서와 대조한다.</td></tr>
 </tbody></table>
@@ -1440,17 +1496,87 @@ html:not(.wired) #pick-schedule:checked~main>section#schedule{display:block!impo
 <article id="plan-stats" class="chapter planpart" data-start="2026-12-31" data-caption="통계 수집·분석 테스트">
 <h3>12월 31일 블로그 통계 수집·저장 및 분석 테스트</h3>
 <p><strong>12월 30일 작업 결과</strong>　분당점 엑셀 3종에서 전체 조회수와 게시물별 조회수 합계를 대조했습니다. 차이는 특정 글에 배분하지 않고 별도로 표시했습니다. 노원점의 12월 29일 통계 3종은 자동으로 내려받아 저장했지만, 28일로 바꾸자 다시 로그인이 필요해 수집을 중지했습니다.</p>
-<p><strong>12월 31일 확인 항목</strong>　수집 환경과 권한을 확인한 뒤 날짜를 바꿔도 재로그인 없이 엑셀 3종이 해당 지점과 날짜로 저장되는지 다시 시험합니다. 이미 확보한 분당점·노원점 파일로 조회수, 유입경로, 게시물별 순위를 원본과 대조하고 같은 파일을 다시 읽어도 중복 집계되지 않는지 확인합니다.</p>
+<p><strong>12월 31일 파일 검증</strong>　분당점 12월 29일 엑셀 3종을 임시 DB에 두 번 넣어도 하루치만 남았습니다. 전체 9회와 게시물 합계 8회의 차이 1회는 따로 표시할 수 있습니다. 유입경로 5개와 게시물 8개도 중복되지 않았습니다.</p>
+<p><strong>남은 확인</strong>　노원점 원본 대조와 날짜를 바꾼 뒤의 로그인 유지 여부가 남았습니다.</p>
 <p><a href="#day-2026-12-31">12월 31일 작업 계획과 완료 기준</a> · <a href="#plan-meeting">1월 5일 시연 순서</a></p>
 </article>
-<article id="plan-tools" class="chapter planpart plan-tools" data-start="2026-12-31" data-caption="기술 조사·선정"><h3>기술 선정 과정과 비교 기준</h3>
-<p><strong>12월 31일</strong>에는 <a href="#day-2026-12-31">블로그 통계 자동 수집·저장 및 엑셀 분석</a>과 <a href="#day-2026-12-31-crm">CRM 이미지 키워드 추출</a>을 개발하고 <a href="#day-2026-12-31-tech">시스템 구성안</a>을 정리합니다. <a href="#day-2027-01-04">1월 4일</a>에 두 기능과 검색 순위를 V20에 연결해 <a href="#plan-meeting">5일 원장님 미팅</a>에서 시연합니다.</p>
+<article id="plan-tools" class="chapter planpart plan-tools" data-start="2026-12-31" data-caption="시스템 기술 선정">
+<h3>12월 31일 전체 시스템 기술 조사 및 구성안</h3>
+<p>본사 담당자 두 명이 <strong>14개 지점에 매주 3편씩 총 42편</strong>을 배정하고, 각 원고의 검수 이력과 발행 후 성과를 한곳에서 확인할 수 있도록 설계했습니다.</p>
+<figure class="systemMap" aria-labelledby="system-map-title">
+<figcaption id="system-map-title"><strong>콘텐츠 자동화 시스템 구성도</strong><span>운영 환경 기준</span></figcaption>
+<div class="systemRoute">
+<div><b>담당자 업무 화면</b><span>React · TypeScript · Vite</span>검색어와 순위를 확인하고 지점별 작업표에 제목을 배정합니다.</div>
+<div><b>업무 처리 서버</b><span>Python · FastAPI</span>담당 지점과 권한을 확인하고 원고, 검수 의견, 통계를 연결합니다.</div>
+<div><b>데이터와 파일 보관</b><span>PostgreSQL · 파일 저장소</span>배정 이력과 집계값은 DB에, 엑셀 원본과 이미지·영상은 파일로 보관합니다.</div>
+</div>
+<div class="systemStore"><b>홈페이지와 공유할 기능</b><span>건강칼럼의 제목, 이미지, 인용문이 원고 미리보기와 홈페이지에서 똑같이 보이도록 공통 기능으로 만듭니다. 홈페이지에는 승인된 원고만 전달합니다.</span></div>
+</figure>
+<h4>선정 기술과 이유</h4>
+<table class="systemChoices"><colgroup><col style="width:17%"><col style="width:30%"><col style="width:53%"></colgroup>
+<thead><tr><th scope="col">구분</th><th scope="col">선정 기술</th><th scope="col">선정 이유</th></tr></thead>
+<tbody>
+<tr><td data-th="구분">업무 화면</td><td data-th="선정 기술">React · TypeScript · Vite</td><td data-th="선정 이유">V20의 검색 순위표와 지점별 작업표를 화면 단위로 나눠 개발하고, 수정한 내용을 바로 확인할 수 있습니다.</td></tr>
+<tr><td data-th="구분">공통 라이브러리</td><td data-th="선정 기술">Turborepo · pnpm 워크스페이스</td><td data-th="선정 이유">관리 시스템과 공개 홈페이지는 따로 배포하면서 화면 요소와 글 표시 기능은 한 곳에서 수정할 수 있습니다.</td></tr>
+<tr><td data-th="구분">백엔드</td><td data-th="선정 기술">Python · FastAPI</td><td data-th="선정 이유">기존 검색 순위와 엑셀 분석 코드를 활용하고, 이후 문자 인식과 AI 원고 생성 기능을 연결하기 쉽습니다.</td></tr>
+<tr><td data-th="구분">데이터베이스</td><td data-th="선정 기술">PostgreSQL 직접 설치</td><td data-th="선정 이유">여러 담당자가 함께 쓸 작업표와 원고 이력을 관리할 수 있습니다. 임대 서버에 설치해 별도 DB 이용료를 줄이고 백업과 복구는 직접 관리합니다.</td></tr>
+<tr><td data-th="구분">파일 저장</td><td data-th="선정 기술">개발 PC · 운영용 파일 저장소</td><td data-th="선정 이유">서버를 옮겨도 원고와 첨부파일의 연결을 유지하도록 저장 위치를 분리합니다. AWS를 선택하면 Amazon S3를 사용합니다.</td></tr>
+<tr><td data-th="구분">운영 서버</td><td data-th="선정 기술">Linux 임대 서버 · Nginx</td><td data-th="선정 이유">초기에는 한 대에서 웹 화면과 업무 요청을 처리합니다. 실제 사용량에 따라 영상 처리 작업을 분리할 수 있습니다.</td></tr>
+<tr><td data-th="구분">배포·재시작</td><td data-th="선정 기술">GitHub Actions · systemd</td><td data-th="선정 이유">배포 전에 테스트와 화면 빌드를 끝내 운영 서버의 부담을 줄이고, 재부팅 후에는 업무 프로그램을 자동으로 시작합니다.</td></tr>
+</tbody></table>
+<p class="note"><strong>개발·시연</strong>　기존 PC를 사용해 추가 서버 임대료는 0원입니다. <a href="#day-2027-01-04">1월 4일에 V20 화면을 연결</a>하고 <a href="#plan-meeting">1월 5일에 저장된 순위와 분당점 엑셀로 시연</a>합니다.</p>
+<p class="note"><strong>운영 전환</strong>　카페24와 AWS의 사양과 총비용을 비교해 인계 전에 임대 서버를 선정합니다. <a href="#day-2027-02-18">2월 18일</a>에는 운영 서버에서 지점별 권한과 백업 복구를 점검합니다.</p>
+<details id="system-screens">
+<summary>V20에서 이어갈 4개 화면과 1월 5일 시연 범위</summary>
+<p class="note interactive">화면 이름을 누르면 현재 V20 예시가 열립니다. 실제 개인정보를 입력하지 마세요.</p>
+<table><colgroup><col style="width:22%"><col style="width:30%"><col style="width:48%"></colgroup>
+<thead><tr><th scope="col">V20 화면</th><th scope="col">기존 기능</th><th scope="col">연결할 기능과 확인 기준</th></tr></thead><tbody>
+<tr><td data-th="V20 화면"><button type="button" data-launch="crm">초진·CRM</button></td><td data-th="기존 기능">유입 검색어 목록과 필터</td><td data-th="연결할 기능"><a href="#day-2026-12-31-crm">이미지에서 읽은 검색어</a> 중 불분명한 글자는 담당자가 확인한다. 같은 캡처를 다시 넣어도 새 단어만 등록한다.</td></tr>
+<tr><td data-th="V20 화면"><button type="button" data-launch="ranking">검색 순위</button></td><td data-th="기존 기능">키워드별 순위 이력과 발행 글 목록</td><td data-th="연결할 기능"><a href="#rank-check">저장한 측정 기록</a>에서 날짜와 광고 포함 순위를 불러온다. 10자리를 모두 확인한 경우에만 10위 밖을 0으로 표시한다. 미측정과 판독 오류는 후보에서 제외한다.</td></tr>
+<tr><td data-th="V20 화면"><button type="button" data-launch="schedule">콘텐츠 일정</button></td><td data-th="기존 기능">추천 제목 선택과 14개 지점 빈자리 배정</td><td data-th="연결할 기능">10위 밖이며 PC·모바일 합계 500~1,000회인 후보를 연결한다. 제목에 시연 예시임을 표시하고 기존 배정을 유지한다.</td></tr>
+<tr><td data-th="V20 화면"><button type="button" data-launch="performance">성과 분석</button></td><td data-th="기존 기능">지점·기간 선택, 엑셀 가져오기와 정정 확인</td><td data-th="연결할 기능">일별 통계는 <a href="#plan-stats">검증한 파일 집계값</a>을 읽는다. 같은 날짜의 값이 바뀌면 이전 값과 대조한 뒤 반영한다.</td></tr>
+</tbody></table>
+<p><strong>순위와 함께 확인할 자료</strong>　순위 DB에는 글 주소와 PC·모바일 조회수가 없습니다. 조회수는 기존 키워드 표에서 기준일과 함께 연결합니다. 글 주소는 측정 당시 자료로 확인된 경우에만 표시하고, 확인할 수 없으면 ‘주소 미확인’으로 남깁니다.</p>
+<p><strong>시연 준비</strong>　개인정보를 가린 CRM 캡처에서 검색어만 읽고 캡처는 저장하지 않습니다. 순위와 통계는 검증용 사본으로 확인합니다. 화면과 서버를 다시 연 뒤에도 검색어 5~10개, 제목 배정과 통계가 유지되는지 점검합니다.</p>
+<p><strong>12월 31일 확인</strong>　개발 PC에서 한국어 문자 인식 엔진을 실행할 수 있었습니다. 임시 DB로 검색어 중복과 순위 보존 3건, 통계 저장·검증 7건, 보호 안내가 뜰 때 모든 지점의 수집을 멈추는 모의시험 1건을 통과했습니다. CRM 캡처 인식 정확도와 V20 전체 연결은 아직 검증 전입니다.</p>
+<p class="note">원고 생성·검수, 월간 보고서와 영상 제작은 후속 일정에 연결합니다. 시연 중 실제 발행이나 환자 자료 연동은 하지 않습니다. <a href="#integration-store">업무별 저장 항목</a> · <a href="#integration-access">접근 범위</a></p>
+</details>
+<details id="system-packages">
+<summary>관리 시스템과 홈페이지의 공통 라이브러리 구성</summary>
+<p>관리 화면은 <code>apps/admin</code>에서 개발합니다. 홈페이지는 별도 앱으로 구성하고, 두 곳에서 쓰는 코드만 <code>packages</code>에 모읍니다. Turborepo로 각 앱의 빌드와 테스트를 관리합니다.</p>
+<table><colgroup><col style="width:27%"><col style="width:73%"></colgroup>
+<thead><tr><th scope="col">개발 범위</th><th scope="col">구성 방식</th></tr></thead><tbody>
+<tr><td data-th="개발 범위">공통 화면 요소</td><td data-th="구성 방식">Tailwind CSS와 shadcn/ui를 활용해 버튼, 입력창, 대화상자를 공통으로 만들고 색상과 글꼴은 서비스별로 적용한다.</td></tr>
+<tr><td data-th="개발 범위">공통 데이터와 기능</td><td data-th="구성 방식">지점·의료진 정보의 형식과 입력값 검사, API 호출 코드를 공유한다. 건강칼럼 편집기를 개발할 때 본문을 표시하는 부분도 분리한다.</td></tr>
+<tr><td data-th="개발 범위">관리 시스템 전용</td><td data-th="구성 방식">CRM, 검색 순위, 지점별 배정과 검수는 관리 앱에 둔다. TanStack Query로 서버 데이터를 불러오고 Zustand로 화면의 선택 상태를 관리한다.</td></tr>
+<tr><td data-th="개발 범위">서버 전용</td><td data-th="구성 방식">FastAPI에서 사용자와 지점별 권한을 확인한다. SQLAlchemy로 데이터를 읽고 쓰며 Alembic으로 DB 구조 변경 이력을 관리한다.</td></tr>
+</tbody></table>
+</details>
+<details id="system-cost">
+<summary>임대 서버 월 비용과 운영 준비 사항</summary>
+<p>카페24와 AWS에서 CPU, 메모리, 디스크, 전송량을 같은 조건으로 맞춰 견적을 받습니다. 설치비와 백업 비용을 합쳐 총비용이 낮은 곳을 선택합니다. 본사 승인 후에만 자료를 외부 서버로 옮깁니다.</p>
+<table class="systemPrices"><colgroup><col style="width:27%"><col style="width:26%"><col style="width:22%"><col style="width:25%"></colgroup>
+<thead><tr><th scope="col">임대 서버 후보</th><th scope="col">메모리 / SSD</th><th scope="col">월 기본료</th><th scope="col">추가 확인</th></tr></thead><tbody>
+<tr><td data-th="임대 서버 후보"><a href="https://hosting.cafe24.com/?controller=new_product_page&amp;page=virtual" target="_blank" rel="noopener noreferrer">카페24 자이언트</a></td><td data-th="메모리 / SSD">4GB / 100GB</td><td data-th="월 기본료">33,000원</td><td data-th="추가 확인">부가세 포함, 설치비 22,000원 별도</td></tr>
+<tr><td data-th="임대 서버 후보"><a href="https://aws.amazon.com/lightsail/pricing/" target="_blank" rel="noopener noreferrer">AWS Lightsail</a></td><td data-th="메모리 / SSD">4GB / 80GB</td><td data-th="월 기본료">24달러</td><td data-th="추가 확인">공인 IPv4 포함, 세금과 환율 별도</td></tr>
+</tbody></table>
+<p class="note">2026년 12월 31일 공개 요금 예시입니다. 두 상품은 메모리만 같고 다른 사양과 과금 조건이 달라 최종 견적에서 다시 비교합니다. 파일 저장소, 외부 백업, AI와 영상 제작 비용은 별도입니다.</p>
+<h4>개발과 운영 난이도</h4>
+<table><colgroup><col style="width:24%"><col style="width:16%"><col style="width:60%"></colgroup>
+<thead><tr><th scope="col">항목</th><th scope="col">난이도</th><th scope="col">필요한 작업</th></tr></thead><tbody>
+<tr><td data-th="항목">시연용 서버</td><td data-th="난이도">낮음</td><td data-th="필요한 작업">기존 PC에서 테스트용 데이터로 실행하고 재시작 후 작업표와 통계가 유지되는지 확인한다.</td></tr>
+<tr><td data-th="항목">운영 서버와 배포</td><td data-th="난이도">중간</td><td data-th="필요한 작업">접속 보안, 자동 배포, 장애 시 재시작과 이전 버전 복구를 시험한다.</td></tr>
+<tr><td data-th="항목">DB와 백업</td><td data-th="난이도">높음</td><td data-th="필요한 작업">업데이트와 백업을 직접 관리한다. 운영 서버와 분리한 백업에서 원고와 검수 이력을 복원한다.</td></tr>
+<tr><td data-th="항목">파일 저장소</td><td data-th="난이도">중간</td><td data-th="필요한 작업">지점별 접근 권한을 점검하고, DB 복원 후 원본 파일이 다시 열리는지 확인한다.</td></tr>
+<tr><td data-th="항목">예약 작업</td><td data-th="난이도">중간</td><td data-th="필요한 작업">첫 실행과 재시도를 구분해 기록하고 누락분을 다시 처리해도 중복되지 않는지 확인한다.</td></tr>
+</tbody></table>
+</details>
+<details id="tool-selection">
+<summary>1월 5~8일 후속 검토 · AI, 자동화와 영상 제작</summary>
 <p><a href="#day-2027-01-05-tools"><strong>1월 5일 미팅 후</strong></a>에는 AI 모델과 영상 제작 도구를 조사해 시험할 후보를 고릅니다. <a href="#day-2027-01-06">6일 원고</a>와 <a href="#day-2027-01-07">7일 20초 영상</a>을 같은 조건에서 제작한 뒤 <a href="#day-2027-01-08">8일</a>에 품질과 수정 시간, 월 운영비를 비교해 사용할 기술을 정합니다.</p>
 <table class=""><colgroup><col style="width:24%"><col style="width:76%"></colgroup><thead><tr><th scope="col">조사 영역</th><th scope="col">비교·테스트 항목</th></tr></thead><tbody>
-<tr><td data-th="조사 영역">시스템 구성</td><td data-th="비교·테스트 항목">V20에서 재사용할 화면, 서버·DB·파일 저장소와 예약 작업의 운영 난이도 및 월 비용</td></tr>
-<tr><td data-th="조사 영역">통계 수집·분석</td><td data-th="비교·테스트 항목">날짜 변경 시 로그인 유지와 지점·날짜별 파일 3종 저장을 확인하고, 집계 결과를 원본과 대조해 중복 집계 여부와 조회수 합계 차이를 검증</td></tr>
-<tr><td data-th="조사 영역">CRM 검색어 추출</td><td data-th="비교·테스트 항목">개인정보를 가린 캡처에서 검색어만 읽는지, 같은 자료를 두 번 올려도 키워드가 중복 등록되지 않는지 확인</td></tr>
 <tr><td data-th="조사 영역">AI 콘텐츠 생성</td><td data-th="비교·테스트 항목">같은 자료와 프롬프트로 만든 블로그 원고·숏츠 대본·롱폼 목차의 품질, 수정 시간과 생성 비용</td></tr>
+<tr><td data-th="조사 영역">예약 실행과 재처리</td><td data-th="비교·테스트 항목"><a href="#day-2027-01-08-operations">실패한 작업을 다시 실행</a>했을 때 원고나 통계가 중복 저장되는지, 오류 원인과 추가 비용을 확인할 수 있는지 검증</td></tr>
 <tr><td data-th="조사 영역">상위 글 분석</td><td data-th="비교·테스트 항목">선택한 글 3편에서 반복 표현과 공통 질문을 찾아 초안에서 빠진 내용을 짚어 내는지 확인</td></tr>
 <tr><td data-th="조사 영역">음성 인식·자막</td><td data-th="비교·테스트 항목">의료 용어 인식 오류, 자막이 나오는 시점과 사람이 수정하는 데 걸린 시간</td></tr>
 <tr><td data-th="조사 영역">영상 장면 분석</td><td data-th="비교·테스트 항목">장면 전환과 문장 끝을 확인해 질문과 답변이 끊기지 않는 구간을 추출하는지 비교</td></tr>
@@ -1458,14 +1584,30 @@ html:not(.wired) #pick-schedule:checked~main>section#schedule{display:block!impo
 <tr><td data-th="조사 영역">AI 음성 생성</td><td data-th="비교·테스트 항목">같은 대본을 읽은 기존 녹음과 후보별 합성 음성의 의료 용어 발음, 자연스러움과 제작 비용</td></tr>
 <tr><td data-th="조사 영역">유튜브 연동</td><td data-th="비교·테스트 항목">시험 채널에 비공개로 올리고 영상별 시청 통계를 연결할 수 있는 방법과 필요한 권한</td></tr>
 <tr><td data-th="조사 영역">네이버 연동</td><td data-th="비교·테스트 항목">블로그 글 발행, 광고를 포함한 순위 측정, 통계 수집과 상위 글 분석의 자동화 범위 및 이용 조건</td></tr>
-</tbody></table></article>
+</tbody></table>
+</details>
+<details id="system-alternatives">
+<summary>다른 기술을 선택하지 않은 이유</summary>
+<dl class="systemReasons">
+<div><dt>Next.js · Turbopack</dt><dd>내부 관리 화면은 검색 노출이 필요 없어 Vite로 충분합니다. 공개 홈페이지를 만들 때 다시 검토합니다.</dd></div>
+<div><dt>Angular</dt><dd>향후 홈페이지에서도 재사용할 수 있도록 React 기반의 화면 요소를 우선했습니다.</dd></div>
+<div><dt>단일 앱 구조</dt><dd>홈페이지 개발 때 공통 코드를 다시 분리할 필요가 없도록 처음부터 패키지로 나눕니다.</dd></div>
+<div><dt>Node.js · NestJS</dt><dd>기존 순위 측정과 통계 분석 코드를 그대로 활용할 수 있도록 서버 언어를 Python으로 통일합니다.</dd></div>
+<div><dt>Django</dt><dd>V20으로 관리 화면을 직접 개발하므로 화면에 필요한 API를 만드는 데 집중할 수 있는 FastAPI를 택했습니다.</dd></div>
+<div><dt>SQLite · MySQL</dt><dd>여러 담당자의 동시 편집과 향후 유사 문서 검색을 함께 고려해 PostgreSQL을 선택했습니다.</dd></div>
+<div><dt>Cloud SQL · Supabase</dt><dd>백업과 복구를 직접 관리해 별도 DB 서비스 이용료를 줄입니다.</dd></div>
+<div><dt>Cloud Run · Docker Compose</dt><dd>초기에는 임대 서버 한 대에서 systemd로 프로그램을 실행해 컨테이너 관리 단계를 줄입니다.</dd></div>
+<div><dt>pgvector · MeCab-ko</dt><dd>기본 검색으로 찾기 어려운 사례를 모은 뒤 유사 문서 검색과 한국어 형태소 분석의 필요성을 각각 판단합니다.</dd></div>
+</dl>
+</details>
+</article>
 <article id="plan-meeting" class="chapter planpart" data-start="2027-01-05" data-caption="원장님 미팅 시연">
 <h3>1월 5일 원장님 미팅 시연 순서</h3>
 <p><a href="#day-2027-01-05">시연</a>에는 저장된 순위와 미리 내려받은 분당점 엑셀 3종을 사용합니다. <a href="#plan-stats">자동 다운로드는 별도로 검증합니다.</a></p>
 <table><colgroup><col style="width:25%"><col style="width:75%"></colgroup>
 <thead><tr><th scope="col">시연 순서</th><th scope="col">화면에서 보여드릴 내용</th></tr></thead><tbody>
 <tr><td data-th="시연 순서">1. CRM 검색어 등록</td><td data-th="화면에서 보여드릴 내용">개인정보를 가린 캡처 한 장을 올린다. 새 검색어만 등록하고 읽기 어려운 글자는 확인 요청으로 표시한다.</td></tr>
-<tr><td data-th="시연 순서">2. 검색 순위 확인</td><td data-th="화면에서 보여드릴 내용">검색어 5~10개의 측정일과 광고를 포함한 순위, 위강 글 주소를 보여준다. 10위 밖(0)과 미측정을 구분한다.</td></tr>
+<tr><td data-th="시연 순서">2. 검색 순위 확인</td><td data-th="화면에서 보여드릴 내용">검색어 5~10개의 측정일과 광고를 포함한 순위를 보여준다. 위강 글 주소는 <a href="#system-screens">측정 당시 자료로 확인한 경우</a>에 표시한다. 10위 밖(0)과 미측정을 구분한다.</td></tr>
 <tr><td data-th="시연 순서">3. 예시 제목 선택</td><td data-th="화면에서 보여드릴 내용">위강 글이 10위 밖이고 PC·모바일 조회수 합계가 500~1,000회인 키워드를 고른다. 미측정 검색어는 제외하고 V20에서 ‘시연 예시’로 표시한 제목을 선택한다.</td></tr>
 <tr><td data-th="시연 순서">4. 지점별 배정</td><td data-th="화면에서 보여드릴 내용">선택한 제목을 14개 지점 작업표에 일괄 배정한다. 지정한 날짜에 새 제목이 들어가고 기존 배정은 유지되는지 확인한다.</td></tr>
 <tr><td data-th="시연 순서">5. 분당점 통계 분석</td><td data-th="화면에서 보여드릴 내용">조회수·유입분석·조회수 순위 파일을 불러와 전체 조회수와 게시물별 합계의 차이를 보여준다. 같은 파일을 다시 읽어도 합계가 바뀌지 않는지 확인한다.</td></tr>
